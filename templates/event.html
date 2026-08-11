@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>{{ event.name }} | Aseer Events</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+
+<body>
+
+
+    <!-- Navigation -->
+
+    <nav class="navbar">
+
+        <div class="logo">
+            Aseer Events
+        </div>
+
+        <div class="nav-links">
+
+            <a href="/">
+                Home
+            </a>
+
+            <a href="/#events">
+                Events
+            </a>
+
+            <a href="/#about">
+                About
+            </a>
+
+        </div>
+
+    </nav>
+
+
+
+    <!-- Event Details -->
+
+    <main class="event-details-page">
+
+
+        <a href="/" class="back-link">
+            ← Back to Events
+        </a>
+
+
+        <div class="details-card">
+
+
+            <!-- Image -->
+
+            <div class="details-image">
+
+                <img
+                    src="{{ url_for('static', filename='images/' + event.image) }}"
+                    alt="{{ event.name }}"
+                >
+
+            </div>
+
+
+            <!-- Information -->
+
+            <div class="details-content">
+
+
+                <span class="event-category">
+                    {{ event.category }}
+                </span>
+
+
+                <h1>
+                    {{ event.name }}
+                </h1>
+
+
+                <div class="details-info">
+
+
+                    <div>
+
+                        <span>
+                            DATE
+                        </span>
+
+                        <strong>
+                            {{ event.date }}
+                        </strong>
+
+                    </div>
+
+
+                    <div>
+
+                        <span>
+                            LOCATION
+                        </span>
+
+                        <strong>
+                            📍 {{ event.location }}
+                        </strong>
+
+                    </div>
+
+
+                </div>
+
+
+                <div class="details-description">
+
+
+                    <h3>
+                        About the Event
+                    </h3>
+
+
+                    <p>
+                        {{ event.description }}
+                    </p>
+
+
+                </div>
+
+
+                {% if event.link != "#" %}
+
+                    <a
+                        href="{{ event.link }}"
+                        target="_blank"
+                        class="details-button"
+                    >
+                        View Official Event →
+                    </a>
+
+                {% endif %}
+
+
+            </div>
+
+
+        </div>
+
+
+    </main>
+
+
+
+    <!-- Footer -->
+
+    <footer>
+
+        <p>
+            © 2026 Aseer Events. All rights reserved.
+        </p>
+
+    </footer>
+
+
+</body>
+
+</html>

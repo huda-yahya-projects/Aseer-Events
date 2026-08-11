@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Aseer Events</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+
+<body>
+
+
+    <!-- Navigation -->
+
+    <nav class="navbar">
+
+        <div class="logo">
+            Aseer Events
+        </div>
+
+        <div class="nav-links">
+
+            <a href="/">
+                Home
+            </a>
+
+            <a href="#events">
+                Events
+            </a>
+
+            <a href="#about">
+                About
+            </a>
+
+        </div>
+
+    </nav>
+
+
+
+    <!-- Hero Section -->
+
+    <section class="hero">
+
+        <div class="hero-content">
+
+            <p class="subtitle">
+                DISCOVER ASEER
+            </p>
+
+            <h1>
+                Discover Events<br>
+                <span>Happening Around You</span>
+            </h1>
+
+            <p class="description">
+                Explore cultural, technology, entertainment and
+                community events happening across Aseer.
+            </p>
+
+            <a href="#events" class="button">
+                Explore Events
+            </a>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- Events Section -->
+
+    <section class="events-section" id="events">
+
+
+        <!-- Search Form -->
+
+        <form class="search-form"
+              method="GET"
+              action="/">
+
+
+            <!-- Search -->
+
+            <input
+                type="text"
+                name="search"
+                placeholder="Search for an event..."
+            >
+
+
+            <!-- Category -->
+
+            <select name="category">
+
+                <option value="">
+                    Event Type
+                </option>
+
+                <option value="حفلات">
+                    حفلات
+                </option>
+
+                <option value="مغامرات وطبيعة">
+                    مغامرات وطبيعة
+                </option>
+
+                <option value="ترفيه">
+                    ترفيه
+                </option>
+
+            </select>
+
+
+            <!-- City -->
+
+            <select name="city">
+
+                <option value="">
+                    All Cities
+                </option>
+
+                <option value="Abha">
+                    Abha
+                </option>
+
+                <option value="Khamis Mushait">
+                    Khamis Mushait
+                </option>
+
+            </select>
+
+
+            <button type="submit">
+                Search
+            </button>
+
+
+        </form>
+
+
+
+        <!-- Section Title -->
+
+        <div class="section-title">
+
+            <p class="subtitle">
+                WHAT'S HAPPENING
+            </p>
+
+            <h2>
+                Upcoming Events
+            </h2>
+
+        </div>
+
+
+
+        <!-- Events -->
+
+        <div class="events-container">
+
+
+            {% for event in events %}
+
+
+            <div class="event-card">
+
+
+                <!-- Date -->
+
+                <div class="event-date">
+
+                    {% if ' ' in event.date %}
+
+                        <span>
+                            {{ event.date.split(' ')[0] }}
+                        </span>
+
+                        {{ event.date.split(' ')[1].upper() }}
+
+                    {% else %}
+
+                        <span>•</span>
+
+                        {{ event.date }}
+
+                    {% endif %}
+
+                </div>
+
+
+
+                <!-- Event Info -->
+
+                <div class="event-info">
+
+
+                    <span class="event-category">
+                        {{ event.category }}
+                    </span>
+
+
+                    <h3>
+                        {{ event.name }}
+                    </h3>
+
+
+                    <p>
+                        {{ event.description }}
+                    </p>
+
+
+                    <div class="event-location">
+                        📍 {{ event.location }}
+                    </div>
+
+
+                    <a
+                        href="{{ url_for('event_details', event_id=event.id) }}"
+                        class="details-link"
+                    >
+                        View Details →
+                    </a>
+
+
+                </div>
+
+
+            </div>
+
+
+            {% else %}
+
+
+            <div class="no-events">
+
+                <h3>
+                    No events found
+                </h3>
+
+                <p>
+                    Try changing your search or filters.
+                </p>
+
+            </div>
+
+
+            {% endfor %}
+
+
+        </div>
+
+
+    </section>
+
+
+
+    <!-- About -->
+
+    <section class="about" id="about">
+
+        <p class="subtitle">
+            ABOUT THE PLATFORM
+        </p>
+
+        <h2>
+            Find Your Next Experience
+        </h2>
+
+        <p>
+            Aseer Events is a platform designed to help people
+            discover upcoming events and activities across the
+            Aseer region.
+        </p>
+
+    </section>
+
+
+
+    <!-- Footer -->
+
+    <footer>
+
+        <p>
+            © 2026 Aseer Events. All rights reserved.
+        </p>
+
+    </footer>
+
+
+</body>
+
+</html>
