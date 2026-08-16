@@ -69,7 +69,7 @@
         <div class="details-card">
 
 
-            <!-- Image -->
+            <!-- Event Image -->
 
             <div class="details-image">
 
@@ -82,15 +82,20 @@
 
 
 
-            <!-- Content -->
+            <!-- Event Content -->
 
             <div class="details-content">
 
+
+                <!-- Category -->
 
                 <span class="event-category">
                     {{ event.category }}
                 </span>
 
+
+
+                <!-- Event Name -->
 
                 <h1>
                     {{ event.name }}
@@ -102,6 +107,8 @@
 
                 <div class="details-info">
 
+
+                    <!-- Date -->
 
                     <div>
 
@@ -115,6 +122,9 @@
 
                     </div>
 
+
+
+                    <!-- Location -->
 
                     <div>
 
@@ -130,6 +140,19 @@
 
 
                 </div>
+
+
+
+                <!-- Google Maps Button -->
+
+                <a
+                    href="{{ event.map_link }}"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="map-link"
+                >
+                    View on Google Maps →
+                </a>
 
 
 
@@ -150,7 +173,7 @@
 
 
 
-                <!-- Feedback -->
+                <!-- Feedback Section -->
 
                 <div class="feedback-section">
 
@@ -202,6 +225,9 @@
                         </label>
 
 
+
+                        <!-- Stars -->
+
                         <div class="stars">
 
 
@@ -219,6 +245,7 @@
                             </label>
 
 
+
                             <label>
 
                                 <input
@@ -230,6 +257,7 @@
                                 ★
 
                             </label>
+
 
 
                             <label>
@@ -245,6 +273,7 @@
                             </label>
 
 
+
                             <label>
 
                                 <input
@@ -256,6 +285,7 @@
                                 ★
 
                             </label>
+
 
 
                             <label>
@@ -275,12 +305,16 @@
 
 
 
+                        <!-- Comment -->
+
                         <textarea
                             name="comment"
                             placeholder="Share your experience..."
                         ></textarea>
 
 
+
+                        <!-- Submit -->
 
                         <button
                             type="submit"
@@ -306,6 +340,7 @@
                         </h4>
 
 
+
                         {% for feedback in feedbacks %}
 
                         <div class="review-card">
@@ -314,10 +349,13 @@
                             <div class="review-rating">
 
                                 {% for i in range(feedback["rating"]) %}
+
                                     ⭐
+
                                 {% endfor %}
 
                             </div>
+
 
 
                             {% if feedback["comment"] %}

@@ -17,36 +17,42 @@ body {
     color: #333;
 }
 
+a {
+    color: inherit;
+}
+
 
 /* =========================
    Navigation
 ========================= */
 
 .navbar {
-    height: 85px;
+    height: 90px;
+    padding: 0 8%;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 0 8%;
+
     background: white;
-    border-bottom: 1px solid #eee;
+    border-bottom: 1px solid #eeeeee;
 }
 
 .logo {
+    color: #35336f;
     font-size: 30px;
     font-weight: 800;
-    color: #35336f;
 }
 
 .nav-links {
     display: flex;
-    gap: 30px;
+    gap: 35px;
 }
 
 .nav-links a {
     color: #35336f;
     text-decoration: none;
-    font-weight: 600;
+    font-size: 16px;
+    font-weight: 700;
 }
 
 .nav-links a:hover {
@@ -59,46 +65,55 @@ body {
 ========================= */
 
 .hero {
-    min-height: 560px;
+    min-height: 520px;
+    padding: 100px 8%;
+
     display: flex;
     align-items: center;
-    padding: 80px 10%;
+
+    background: #fffaf0;
+
     position: relative;
     overflow: hidden;
-    background: #fffaf0;
 }
 
 .hero::after {
     content: "";
     position: absolute;
-    width: 350px;
-    height: 350px;
-    right: -100px;
-    bottom: -150px;
-    background: #f3d8d1;
+
+    width: 500px;
+    height: 500px;
+
+    right: -180px;
+    bottom: -250px;
+
+    background: #f5dfd7;
+
     border-radius: 50%;
-    opacity: 0.7;
 }
 
 .hero-content {
-    max-width: 750px;
+    max-width: 800px;
     position: relative;
-    z-index: 2;
+    z-index: 1;
 }
 
 .subtitle {
-    color: #c86a32;
+    color: #c96932;
     font-size: 15px;
     font-weight: 800;
-    letter-spacing: 3px;
-    margin-bottom: 15px;
+    letter-spacing: 4px;
+    margin-bottom: 25px;
 }
 
 .hero h1 {
-    font-size: 64px;
-    line-height: 1.08;
-    margin: 15px 0 25px;
+    margin: 0 0 25px;
+
     color: #35336f;
+
+    font-size: 70px;
+    line-height: 1.05;
+    font-weight: 800;
 }
 
 .hero h1 span {
@@ -106,60 +121,100 @@ body {
 }
 
 .description {
+    max-width: 700px;
+
+    color: #666;
+
     font-size: 19px;
     line-height: 1.7;
-    color: #555;
-    max-width: 680px;
+
     margin-bottom: 30px;
-}
-
-.button {
-    display: inline-block;
-    padding: 15px 25px;
-    background: #e8750c;
-    color: white;
-    text-decoration: none;
-    border-radius: 12px;
-    font-weight: 700;
-}
-
-.button:hover {
-    background: #c85f08;
 }
 
 
 /* =========================
-   Events
+   Buttons
+========================= */
+
+.button {
+    display: inline-block;
+
+    padding: 16px 28px;
+
+    background: #e8750c;
+    color: white;
+
+    text-decoration: none;
+
+    border-radius: 12px;
+
+    font-size: 16px;
+    font-weight: 700;
+
+    transition: 0.2s ease;
+}
+
+.button:hover {
+    background: #c85f08;
+    transform: translateY(-2px);
+}
+
+
+/* =========================
+   Events Section
 ========================= */
 
 .events-section {
-    padding: 80px 8%;
+    padding: 90px 8%;
     background: white;
 }
 
 .search-form {
+    max-width: 1000px;
+    margin: 0 auto 80px;
+
     display: flex;
     gap: 15px;
-    margin-bottom: 70px;
     align-items: center;
 }
 
+.search-form input,
 .search-form select {
-    padding: 15px 20px;
-    border: 1px solid #ddd;
+    flex: 1;
+
+    height: 55px;
+
+    padding: 0 18px;
+
+    border: 1px solid #dddddd;
     border-radius: 12px;
+
     background: white;
+
     font-size: 15px;
-    min-width: 200px;
+    color: #444;
+}
+
+.search-form input:focus,
+.search-form select:focus {
+    outline: none;
+    border-color: #e8750c;
 }
 
 .search-form button {
-    padding: 15px 25px;
+    height: 55px;
+
+    padding: 0 28px;
+
     border: none;
     border-radius: 12px;
+
     background: #e8750c;
     color: white;
+
+    font-size: 15px;
     font-weight: 700;
+
     cursor: pointer;
 }
 
@@ -167,57 +222,84 @@ body {
     background: #c85f08;
 }
 
+
+/* =========================
+   Section Title
+========================= */
+
 .section-title {
-    margin-bottom: 40px;
+    margin-bottom: 45px;
+}
+
+.section-title .subtitle {
+    margin-bottom: 15px;
 }
 
 .section-title h2 {
+    margin: 0;
+
     color: #35336f;
-    font-size: 42px;
-    margin-top: 10px;
+
+    font-size: 55px;
+    line-height: 1.1;
 }
 
-.section-title > p:last-child {
+.section-title p {
     color: #666;
-    font-size: 17px;
 }
 
 
 /* =========================
-   Event Cards
+   Events Container
 ========================= */
 
 .events-container {
     display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 25px;
 }
 
+
+/* =========================
+   Event Card
+========================= */
+
 .event-card {
     display: flex;
-    gap: 30px;
-    padding: 30px;
-    background: #fffaf5;
-    border-radius: 20px;
-    border: 1px solid #f0e8df;
-    transition: 0.2s;
+    gap: 25px;
+
+    padding: 28px;
+
+    background: #fffdf8;
+
+    border: 1px solid #eeeeee;
+    border-radius: 18px;
+
+    transition: 0.2s ease;
 }
 
 .event-card:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 10px 30px rgba(53, 51, 111, 0.08);
+    transform: translateY(-4px);
+    box-shadow: 0 12px 30px rgba(53, 51, 111, 0.08);
 }
 
 .event-date {
-    min-width: 120px;
-    color: #e8750c;
+    min-width: 100px;
+
+    color: #35336f;
+
+    font-size: 14px;
     font-weight: 700;
-    font-size: 15px;
+    text-transform: uppercase;
 }
 
 .event-date span {
     display: block;
-    font-size: 32px;
-    color: #35336f;
+
+    color: #e8750c;
+
+    font-size: 30px;
+    margin-bottom: 5px;
 }
 
 .event-info {
@@ -226,33 +308,46 @@ body {
 
 .event-category {
     display: inline-block;
+
     padding: 6px 12px;
-    background: #eeeafa;
+
+    background: #f5dfd7;
     color: #35336f;
+
     border-radius: 20px;
-    font-size: 13px;
+
+    font-size: 12px;
     font-weight: 700;
 }
 
 .event-info h3 {
+    margin: 12px 0 10px;
+
     color: #35336f;
-    font-size: 27px;
-    margin: 12px 0;
+
+    font-size: 24px;
 }
 
 .event-info p {
+    margin: 0 0 15px;
+
     color: #666;
+
     line-height: 1.7;
 }
 
 .event-location {
-    margin: 15px 0;
-    color: #555;
+    color: #666;
+    font-size: 14px;
+    margin-bottom: 15px;
 }
 
 .details-link {
     color: #e8750c;
+
     text-decoration: none;
+
+    font-size: 14px;
     font-weight: 700;
 }
 
@@ -260,13 +355,27 @@ body {
     color: #35336f;
 }
 
+
+/* =========================
+   No Events
+========================= */
+
 .no-events {
-    padding: 50px;
+    padding: 60px;
+
     text-align: center;
+
+    background: #fffdf8;
+
+    border-radius: 18px;
 }
 
 .no-events h3 {
     color: #35336f;
+}
+
+.no-events p {
+    color: #777;
 }
 
 
@@ -275,43 +384,55 @@ body {
 ========================= */
 
 .about {
-    padding: 80px 10%;
-    background: #35336f;
-    color: white;
-}
+    padding: 100px 8%;
 
-.about .subtitle {
-    color: #f4b36b;
+    background: #fffaf0;
+
+    text-align: center;
 }
 
 .about h2 {
-    font-size: 40px;
-    margin: 15px 0;
+    color: #35336f;
+
+    font-size: 45px;
+
+    margin: 10px 0 20px;
 }
 
 .about p:last-child {
     max-width: 700px;
-    line-height: 1.8;
+
+    margin: auto;
+
+    color: #666;
+
     font-size: 18px;
+    line-height: 1.8;
 }
 
 
 /* =========================
-   Event Details
+   Event Details Page
 ========================= */
 
 .event-details-page {
     max-width: 1100px;
-    margin: 60px auto;
-    padding: 0 30px;
+
+    margin: 0 auto;
+
+    padding: 70px 30px;
 }
 
 .back-link {
     display: inline-block;
-    margin-bottom: 25px;
+
+    margin-bottom: 30px;
+
     color: #35336f;
+
     text-decoration: none;
-    font-weight: 600;
+
+    font-weight: 700;
 }
 
 .back-link:hover {
@@ -320,22 +441,25 @@ body {
 
 .details-card {
     background: white;
-    border-radius: 24px;
+
+    border-radius: 22px;
+
     overflow: hidden;
-    box-shadow: 0 10px 35px rgba(53, 51, 111, 0.12);
+
+    box-shadow: 0 15px 45px rgba(53, 51, 111, 0.08);
 }
 
 .details-image {
     width: 100%;
-    height: 430px;
-    overflow: hidden;
 }
 
 .details-image img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
     display: block;
+
+    width: 100%;
+    max-height: 500px;
+
+    object-fit: cover;
 }
 
 .details-content {
@@ -343,17 +467,23 @@ body {
 }
 
 .details-content h1 {
-    font-size: 48px;
+    margin: 15px 0 30px;
+
     color: #35336f;
-    margin: 15px 0 35px;
+
+    font-size: 48px;
 }
 
 .details-info {
-    display: flex;
-    gap: 80px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+
+    gap: 30px;
+
     padding: 25px 0;
-    border-top: 1px solid #eee;
-    border-bottom: 1px solid #eee;
+
+    border-top: 1px solid #eeeeee;
+    border-bottom: 1px solid #eeeeee;
 }
 
 .details-info div {
@@ -363,64 +493,145 @@ body {
 }
 
 .details-info span {
-    font-size: 13px;
-    color: #e8750c;
+    color: #888;
+
+    font-size: 12px;
     font-weight: 700;
     letter-spacing: 1px;
 }
 
 .details-info strong {
-    font-size: 17px;
     color: #444;
+
+    font-size: 16px;
 }
+
+
+/* =========================
+   Google Maps Button
+========================= */
+
+.map-link {
+    display: inline-block;
+
+    margin-top: 14px;
+
+    padding: 12px 20px;
+
+    background: #e8750c !important;
+    color: #ffffff !important;
+
+    text-decoration: none !important;
+
+    border-radius: 10px;
+
+    font-size: 14px;
+    font-weight: 700;
+
+    transition: all 0.2s ease;
+}
+
+.map-link:hover {
+    background: #c85f08 !important;
+
+    transform: translateY(-2px);
+}
+
+
+/* =========================
+   Event Description
+========================= */
 
 .details-description {
     margin-top: 35px;
 }
 
 .details-description h3 {
-    font-size: 25px;
     color: #35336f;
-    margin-bottom: 12px;
+
+    font-size: 28px;
+
+    margin-bottom: 15px;
 }
 
 .details-description p {
-    font-size: 18px;
-    line-height: 1.8;
     color: #555;
+
+    font-size: 18px;
+
+    line-height: 1.8;
 }
 
 
 /* =========================
-   Feedback
+   Official Event Button
+========================= */
+
+.details-button {
+    display: inline-block;
+
+    margin-top: 25px;
+
+    padding: 14px 24px;
+
+    background: #e8750c;
+    color: white;
+
+    text-decoration: none;
+
+    border-radius: 10px;
+
+    font-weight: 700;
+
+    transition: 0.2s ease;
+}
+
+.details-button:hover {
+    background: #c85f08;
+
+    transform: translateY(-2px);
+}
+
+
+/* =========================
+   Event Feedback
 ========================= */
 
 .feedback-section {
     margin-top: 50px;
+
     padding-top: 35px;
-    border-top: 1px solid #eee;
+
+    border-top: 1px solid #eeeeee;
 }
 
 .feedback-section h3 {
     color: #35336f;
+
     font-size: 28px;
+
     margin-bottom: 8px;
 }
 
 .feedback-subtitle {
     color: #777;
+
     margin-bottom: 25px;
 }
 
 .rating-summary {
     display: flex;
+
     align-items: center;
+
     gap: 15px;
+
     margin-bottom: 25px;
 }
 
 .rating-summary strong {
     color: #e8750c;
+
     font-size: 20px;
 }
 
@@ -428,20 +639,30 @@ body {
     color: #777;
 }
 
+
+/* =========================
+   Feedback Form
+========================= */
+
 .feedback-form {
     max-width: 700px;
 }
 
 .feedback-form > label {
     display: block;
-    font-weight: 600;
-    color: #444;
+
     margin-bottom: 10px;
+
+    color: #444;
+
+    font-weight: 600;
 }
 
 .stars {
     display: flex;
+
     gap: 8px;
+
     margin-bottom: 20px;
 }
 
@@ -451,8 +672,11 @@ body {
 
 .stars label {
     font-size: 32px;
+
     color: #ddd;
+
     cursor: pointer;
+
     transition: 0.2s;
 }
 
@@ -466,73 +690,33 @@ body {
 
 .feedback-form textarea {
     width: 100%;
+
     min-height: 120px;
+
     padding: 15px;
+
     border: 1px solid #ddd;
+
     border-radius: 12px;
+
     resize: vertical;
+
     font-family: inherit;
     font-size: 15px;
+
     margin-bottom: 15px;
 }
 
 .feedback-form textarea:focus {
     outline: none;
+
     border-color: #e8750c;
 }
 
-
-/* =========================
-   Reviews
-========================= */
-
-.reviews {
-    margin-top: 45px;
-}
-
-.reviews h4 {
-    color: #35336f;
-    font-size: 22px;
-    margin-bottom: 20px;
-}
-
-.review-card {
-    background: #fffaf5;
-    border: 1px solid #f0e8df;
-    border-radius: 15px;
-    padding: 20px;
-    margin-bottom: 15px;
-}
-
-.review-rating {
-    margin-bottom: 8px;
-}
-
-.review-card p {
-    color: #555;
-    line-height: 1.6;
-    margin: 0;
-}
-
-
-/* =========================
-   Buttons
-========================= */
-
-.details-button {
-    display: inline-block;
-    padding: 14px 24px;
+.feedback-form .details-button {
     border: none;
-    border-radius: 10px;
-    background: #e8750c;
-    color: white;
-    text-decoration: none;
-    font-weight: 700;
-    cursor: pointer;
-}
 
-.details-button:hover {
-    background: #c85f08;
+    cursor: pointer;
 }
 
 
@@ -541,10 +725,15 @@ body {
 ========================= */
 
 footer {
-    padding: 25px 8%;
-    background: #252449;
+    padding: 35px 20px;
+
+    background: #282653;
+
     color: white;
+
     text-align: center;
+
+    font-size: 14px;
 }
 
 
@@ -555,58 +744,118 @@ footer {
 @media (max-width: 768px) {
 
     .navbar {
-        padding: 0 5%;
+        height: auto;
+
+        padding: 22px 25px;
+
+        flex-direction: column;
+
+        gap: 18px;
     }
 
     .logo {
-        font-size: 23px;
+        font-size: 25px;
     }
 
     .nav-links {
-        gap: 12px;
+        gap: 22px;
     }
 
+    .nav-links a {
+        font-size: 14px;
+    }
+
+
     .hero {
-        padding: 60px 7%;
+        min-height: 600px;
+
+        padding: 80px 30px;
     }
 
     .hero h1 {
-        font-size: 43px;
+        font-size: 48px;
     }
 
+    .description {
+        font-size: 17px;
+    }
+
+
     .events-section {
-        padding: 60px 7%;
+        padding: 60px 25px;
     }
 
     .search-form {
         flex-direction: column;
-        align-items: stretch;
+
+        margin-bottom: 60px;
     }
 
+    .search-form input,
     .search-form select,
     .search-form button {
         width: 100%;
+    }
+
+
+    .section-title h2 {
+        font-size: 42px;
+    }
+
+
+    .events-container {
+        grid-template-columns: 1fr;
     }
 
     .event-card {
         flex-direction: column;
     }
 
-    .details-content {
-        padding: 30px;
+
+    .about {
+        padding: 70px 25px;
     }
 
-    .details-content h1 {
+    .about h2 {
         font-size: 38px;
     }
 
+
+    .event-details-page {
+        padding: 40px 18px;
+    }
+
+    .details-content {
+        padding: 28px 22px;
+    }
+
+    .details-content h1 {
+        font-size: 36px;
+    }
+
     .details-info {
-        flex-direction: column;
+        grid-template-columns: 1fr;
         gap: 20px;
     }
 
-    .details-image {
-        height: 300px;
+
+    .details-image img {
+        max-height: 400px;
     }
 
+
+    .feedback-section h3 {
+        font-size: 25px;
+    }
+
+    .stars label {
+        font-size: 29px;
+    }
+
+
+    footer {
+        padding: 30px 20px;
+
+        font-size: 13px;
+    }
 }

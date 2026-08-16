@@ -42,21 +42,23 @@ events = [
         "date": "14 August",
         "city": "Abha",
         "location": "مسرح طلال مداح - قرية المفتاحة، أبها",
+        "map_link": "https://www.google.com/maps/search/مسرح+طلال+مداح+قرية+المفتاحة+أبها",
         "description": "حفل غنائي للفنان محمد حماقي ضمن فعاليات صيف عسير.",
         "image": "hamaki.jpeg",
         "link": "#"
     },
 
     {
-        "id": 2,
-        "name": "نَفَس",
-        "category": "فعاليات",
-        "date": "9 July - 31 August",
-        "city": "Abha",
-        "location": "أبها",
-        "description": "فعالية موسمية تجمع بين التجارب والترفيه في أجواء عسير.",
-        "image": "nafas.jpeg",
-        "link": "#"
+         "id": 2,
+     "name": "نَفَس",
+     "category": "فعاليات",
+     "date": "9 July - 31 August",
+     "city": "Abha",
+     "location": "أبها",
+     "map_link": "https://maps.app.goo.gl/jweoRosAKqqXJXSk7?g_st=ic",
+     "description": "فعالية موسمية تجمع بين التجارب والترفيه في أجواء عسير.",
+     "image": "nafas.jpeg",
+     "link": "#"
     },
 
     {
@@ -66,6 +68,7 @@ events = [
         "date": "Ongoing",
         "city": "Abha",
         "location": "أبها",
+        "map_link": "https://maps.app.goo.gl/2eQRvjPPQR1TFjcx7?g_st=ic",
         "description": "وجهة ترفيهية تضم تجارب وأنشطة متنوعة للعائلات والشباب والزوار.",
         "image": "seven-abha.jpeg",
         "link": "#"
@@ -78,6 +81,7 @@ events = [
         "date": "21 August",
         "city": "Abha",
         "location": "مسرح طلال مداح - قرية المفتاحة، أبها",
+        "map_link": "https://www.google.com/maps/search/مسرح+طلال+مداح+قرية+المفتاحة+أبها",
         "description": "ليلة استثنائية تجمع الفنان عايض والفنانة أميمة طالب ضمن فعاليات صيف عسير.",
         "image": "ayed-omaimah.jpeg",
         "link": "#"
@@ -184,7 +188,6 @@ def submit_feedback(event_id):
 
         conn = sqlite3.connect("aseer_events.db")
 
-
         conn.execute(
             """
             INSERT INTO feedback
@@ -197,7 +200,6 @@ def submit_feedback(event_id):
                 comment
             )
         )
-
 
         conn.commit()
         conn.close()
