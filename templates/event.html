@@ -8,10 +8,14 @@
     <meta name="viewport"
           content="width=device-width, initial-scale=1.0">
 
-    <title>{{ event.name }} | Aseer Events</title>
+    <title>
+        {{ event.name }} | Aseer Events
+    </title>
 
-    <link rel="stylesheet"
-          href="{{ url_for('static', filename='style.css') }}">
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='style.css') }}"
+    >
 
 </head>
 
@@ -26,6 +30,7 @@
         <div class="logo">
             Aseer Events
         </div>
+
 
         <div class="nav-links">
 
@@ -52,9 +57,13 @@
     <main class="event-details-page">
 
 
-        <a href="/" class="back-link">
+        <a
+            href="/"
+            class="back-link"
+        >
             ← Back to Events
         </a>
+
 
 
         <div class="details-card">
@@ -72,7 +81,8 @@
             </div>
 
 
-            <!-- Information -->
+
+            <!-- Content -->
 
             <div class="details-content">
 
@@ -86,6 +96,9 @@
                     {{ event.name }}
                 </h1>
 
+
+
+                <!-- Event Information -->
 
                 <div class="details-info">
 
@@ -119,8 +132,10 @@
                 </div>
 
 
-                <div class="details-description">
 
+                <!-- Description -->
+
+                <div class="details-description">
 
                     <h3>
                         About the Event
@@ -131,21 +146,200 @@
                         {{ event.description }}
                     </p>
 
-
                 </div>
 
 
-                {% if event.link != "#" %}
 
-                    <a
-                        href="{{ event.link }}"
-                        target="_blank"
-                        class="details-button"
+                <!-- Feedback -->
+
+                <div class="feedback-section">
+
+
+                    <h3>
+                        What did you think?
+                    </h3>
+
+
+                    <p class="feedback-subtitle">
+                        Share your experience with this event.
+                    </p>
+
+
+
+                    <!-- Rating Summary -->
+
+                    {% if feedbacks %}
+
+                    <div class="rating-summary">
+
+                        <strong>
+                            ⭐ {{ average_rating }} / 5
+                        </strong>
+
+
+                        <span>
+                            Based on {{ feedbacks|length }}
+                            review{% if feedbacks|length != 1 %}s{% endif %}
+                        </span>
+
+                    </div>
+
+                    {% endif %}
+
+
+
+                    <!-- Feedback Form -->
+
+                    <form
+                        action="{{ url_for('submit_feedback', event_id=event.id) }}"
+                        method="POST"
+                        class="feedback-form"
                     >
-                        View Official Event →
-                    </a>
 
-                {% endif %}
+
+                        <label>
+                            Rate this event
+                        </label>
+
+
+                        <div class="stars">
+
+
+                            <label>
+
+                                <input
+                                    type="radio"
+                                    name="rating"
+                                    value="1"
+                                    required
+                                >
+
+                                ★
+
+                            </label>
+
+
+                            <label>
+
+                                <input
+                                    type="radio"
+                                    name="rating"
+                                    value="2"
+                                >
+
+                                ★
+
+                            </label>
+
+
+                            <label>
+
+                                <input
+                                    type="radio"
+                                    name="rating"
+                                    value="3"
+                                >
+
+                                ★
+
+                            </label>
+
+
+                            <label>
+
+                                <input
+                                    type="radio"
+                                    name="rating"
+                                    value="4"
+                                >
+
+                                ★
+
+                            </label>
+
+
+                            <label>
+
+                                <input
+                                    type="radio"
+                                    name="rating"
+                                    value="5"
+                                >
+
+                                ★
+
+                            </label>
+
+
+                        </div>
+
+
+
+                        <textarea
+                            name="comment"
+                            placeholder="Share your experience..."
+                        ></textarea>
+
+
+
+                        <button
+                            type="submit"
+                            class="details-button"
+                        >
+                            Submit Feedback
+                        </button>
+
+
+                    </form>
+
+
+
+                    <!-- Previous Reviews -->
+
+                    {% if feedbacks %}
+
+                    <div class="reviews">
+
+
+                        <h4>
+                            Recent Reviews
+                        </h4>
+
+
+                        {% for feedback in feedbacks %}
+
+                        <div class="review-card">
+
+
+                            <div class="review-rating">
+
+                                {% for i in range(feedback["rating"]) %}
+                                    ⭐
+                                {% endfor %}
+
+                            </div>
+
+
+                            {% if feedback["comment"] %}
+
+                            <p>
+                                "{{ feedback["comment"] }}"
+                            </p>
+
+                            {% endif %}
+
+
+                        </div>
+
+                        {% endfor %}
+
+
+                    </div>
+
+                    {% endif %}
+
+
+                </div>
 
 
             </div>

@@ -47,7 +47,7 @@
 
 
 
-    <!-- Hero Section -->
+    <!-- Hero -->
 
     <section class="hero">
 
@@ -57,18 +57,33 @@
                 DISCOVER ASEER
             </p>
 
+
             <h1>
-                Discover Events<br>
-                <span>Happening Around You</span>
+
+                Your Guide to
+                <br>
+
+                <span>
+                    Aseer Events
+                </span>
+
             </h1>
 
+
             <p class="description">
-                Explore cultural, technology, entertainment and
-                community events happening across Aseer.
+
+                Discover the latest events and concerts
+                happening across Aseer and find your
+                next experience.
+
             </p>
 
-            <a href="#events" class="button">
-                Explore Events
+
+            <a
+                href="#events"
+                class="button"
+            >
+                Explore Events →
             </a>
 
         </div>
@@ -77,73 +92,53 @@
 
 
 
-    <!-- Events Section -->
+    <!-- Events -->
 
-    <section class="events-section" id="events">
-
-
-        <!-- Search Form -->
-
-        <form class="search-form"
-              method="GET"
-              action="/">
+    <section
+        class="events-section"
+        id="events"
+    >
 
 
-            <!-- Search -->
+        <!-- Filter -->
 
-            <input
-                type="text"
-                name="search"
-                placeholder="Search for an event..."
-            >
-
-
-            <!-- Category -->
+        <form
+            class="search-form"
+            method="GET"
+            action="/"
+        >
 
             <select name="category">
 
-                <option value="">
+                <option
+                    value=""
+                    {% if not category %}selected{% endif %}
+                >
                     Event Type
                 </option>
 
-                <option value="حفلات">
+
+                <option
+                    value="فعاليات"
+                    {% if category == "فعاليات" %}selected{% endif %}
+                >
+                    فعاليات
+                </option>
+
+
+                <option
+                    value="حفلات"
+                    {% if category == "حفلات" %}selected{% endif %}
+                >
                     حفلات
-                </option>
-
-                <option value="مغامرات وطبيعة">
-                    مغامرات وطبيعة
-                </option>
-
-                <option value="ترفيه">
-                    ترفيه
-                </option>
-
-            </select>
-
-
-            <!-- City -->
-
-            <select name="city">
-
-                <option value="">
-                    All Cities
-                </option>
-
-                <option value="Abha">
-                    Abha
-                </option>
-
-                <option value="Khamis Mushait">
-                    Khamis Mushait
                 </option>
 
             </select>
 
 
             <button type="submit">
-                Search
+                Filter
             </button>
-
 
         </form>
 
@@ -157,15 +152,22 @@
                 WHAT'S HAPPENING
             </p>
 
+
             <h2>
                 Upcoming Events
             </h2>
+
+
+            <p>
+                Explore the latest events and concerts
+                happening in Aseer.
+            </p>
 
         </div>
 
 
 
-        <!-- Events -->
+        <!-- Event Cards -->
 
         <div class="events-container">
 
@@ -175,8 +177,6 @@
 
             <div class="event-card">
 
-
-                <!-- Date -->
 
                 <div class="event-date">
 
@@ -190,7 +190,9 @@
 
                     {% else %}
 
-                        <span>•</span>
+                        <span>
+                            •
+                        </span>
 
                         {{ event.date }}
 
@@ -199,8 +201,6 @@
                 </div>
 
 
-
-                <!-- Event Info -->
 
                 <div class="event-info">
 
@@ -249,7 +249,7 @@
                 </h3>
 
                 <p>
-                    Try changing your search or filters.
+                    Try another event type.
                 </p>
 
             </div>
@@ -267,20 +267,25 @@
 
     <!-- About -->
 
-    <section class="about" id="about">
+    <section
+        class="about"
+        id="about"
+    >
 
         <p class="subtitle">
             ABOUT THE PLATFORM
         </p>
 
+
         <h2>
             Find Your Next Experience
         </h2>
 
+
         <p>
-            Aseer Events is a platform designed to help people
-            discover upcoming events and activities across the
-            Aseer region.
+            Aseer Events is a platform designed to help
+            people discover upcoming events and concerts
+            across the Aseer region.
         </p>
 
     </section>
