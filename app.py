@@ -3,6 +3,8 @@ import sqlite3
 
 app = Flask(__name__)
 
+DB_PATH = "/tmp/aseer_events.db"
+
 
 # =========================
 # Database
@@ -10,7 +12,7 @@ app = Flask(__name__)
 
 def init_db():
 
-    conn = sqlite3.connect("aseer_events.db")
+    conn = sqlite3.connect(DB_PATH)
 
     conn.execute("""
         CREATE TABLE IF NOT EXISTS feedback (
@@ -49,16 +51,16 @@ events = [
     },
 
     {
-         "id": 2,
-     "name": "نَفَس",
-     "category": "فعاليات",
-     "date": "9 July - 31 August",
-     "city": "Abha",
-     "location": "أبها",
-     "map_link": "https://maps.app.goo.gl/jweoRosAKqqXJXSk7?g_st=ic",
-     "description": "فعالية موسمية تجمع بين التجارب والترفيه في أجواء عسير.",
-     "image": "nafas.jpeg",
-     "link": "#"
+        "id": 2,
+        "name": "نَفَس",
+        "category": "فعاليات",
+        "date": "9 July - 31 August",
+        "city": "Abha",
+        "location": "أبها",
+        "map_link": "https://maps.app.goo.gl/jweoRosAKqqXJXSk7?g_st=ic",
+        "description": "فعالية موسمية تجمع بين التجارب والترفيه في أجواء عسير.",
+        "image": "nafas.jpeg",
+        "link": "#"
     },
 
     {
@@ -131,11 +133,9 @@ def event_details(event_id):
     if event is None:
         return "Event not found", 404
 
-
-    conn = sqlite3.connect("aseer_events.db")
+    conn = sqlite3.connect(DB_PATH)
 
     conn.row_factory = sqlite3.Row
-
 
     event_feedbacks = conn.execute(
         """
@@ -147,9 +147,7 @@ def event_details(event_id):
         (event_id,)
     ).fetchall()
 
-
     conn.close()
-
 
     average_rating = 0
 
@@ -160,7 +158,6 @@ def event_details(event_id):
             / len(event_feedbacks),
             1
         )
-
 
     return render_template(
         "event.html",
@@ -183,10 +180,9 @@ def submit_feedback(event_id):
     rating = request.form.get("rating")
     comment = request.form.get("comment", "").strip()
 
-
     if rating:
 
-        conn = sqlite3.connect("aseer_events.db")
+        conn = sqlite3.connect(DB_PATH)
 
         conn.execute(
             """
@@ -204,7 +200,6 @@ def submit_feedback(event_id):
         conn.commit()
         conn.close()
 
-
     return redirect(f"/event/{event_id}")
 
 
@@ -214,6 +209,4 @@ def submit_feedback(event_id):
 
 if __name__ == "__main__":
 
-    app.run(
-        debug=True
-    )
+    app.run(debug=True)
