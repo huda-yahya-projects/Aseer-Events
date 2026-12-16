@@ -96,19 +96,21 @@ Computer Science Graduate
 
 This is an independent personal project developed for educational and portfolio purposes. It is not an official tourism platform or a commercial service.
 
-All third-party images and videos remain the property of their respective owners.
+All third-party images and videos remain the property of their respective owners.<img width="1917" height="926" alt="Screenshot 2026-12-17 021133" src="https://github.com/user-attachments/assets/3c1c62c4-e417-473f-80b1-055831c84f78" />
+<img width="1892" height="907" alt="Screenshot 2026-12-17 021313" src="https://github.com/user-attachments/assets/ec982692-2d6f-4997-b226-20e4285be2ef" />
+<img width="1917" height="911" alt="Screenshot 2026-12-17 021240" src="https://github.com/user-attachments/assets/f4a2bb65-ef2d-4b13-8b6e-0d6775c35e64" />
+<img width="1912" height="918" alt="Screenshot 2026-12-17 021218" src="https://github.com/user-attachments/assets/74c7f59e-3475-4da8-821a-89955ee973b1" />
+<img width="1917" height="917" alt="Screenshot 2026-12-17 021147" src="https://github.com/user-attachments/assets/376f6eb8-7c8f-4d33-8046-3478f1d50b56" />
+<img width="1897" height="915" alt="Screenshot 2026-12-17 021456" src="https://github.com/user-attachments/assets/1370352a-858c-4148-ab85-0ae8db50388d" />
+<img width="1897" height="921" alt="Screenshot 2026-12-17 021439" src="https://github.com/user-attachments/assets/366a14e1-9244-4de9-b0a7-0b5be53413c7" />
+<img width="1917" height="910" alt="Screenshot 2026-12-17 021426" src="https://github.com/user-attachments/assets/51755150-cf07-4c5b-b86f-cca9aaa25e1d" />
+<img width="1917" height="912" alt="Screenshot 2026-12-17 021412" src="https://github.com/user-attachments/assets/3f75d6bc-8c8e-4d15-9495-0d4b3507ddea" />
+<img width="1897" height="917" alt="Screenshot 2026-12-17 021354" src="https://github.com/user-attachments/assets/7ef55e0f-790d-43dd-9477-4015059988e2" />
+<img width="1901" height="917" alt="Screenshot 2026-12-17 021339" src="https://github.com/user-attachments/assets/1e07ea95-0f4d-484a-84d5-d546b2b61e9c" />
+<img width="1916" height="922" alt="Screenshot 2026-12-17 021517" src="https://github.com/user-attachments/assets/96886e28-dae9-4278-9bb7-b43a81472089" />
+
 
 ---
 
 ## Installation & Configuration<img width="1892" height="907" alt="Screenshot 2026-12-17 021313" src="https://github.com/user-attachments/assets/05203803-e05f-4889-853e-fbcb287d1d0f" />
-<img width="1917" height="911" alt="Screenshot 2026-12-17 021240" src="https://github.com/user-attachments/assets/844c19d3-1459-442d-bf8f-1028dfe462ab" />
-<img width="1912" height="918" alt="Screenshot 2026-12-17 021218" src="https://github.com/user-attachments/assets/c8662731-d70c-44aa-a283-85f77f43c2b2" />
-<img width="1917" height="917" alt="Screenshot 2026-12-17 021147" src="https://github.com/user-attachments/assets/9275d5cb-62b3-4032-9122-33710f5e969b" />
-<img width="1917" height="926" alt="Screenshot 2026-12-17 021133" src="https://github.com/user-attachments/assets/c9e73a57-89d5-400a-b5bd-d99db027cccd" />
-<img width="1916" height="922" alt="Screenshot 2026-12-17 021517" src="https://github.com/user-attachments/assets/100dbd1d-febe-4154-ba9e-446cda375207" />
-<img width="1897" height="915" alt="Screenshot 2026-12-17 021456" src="https://github.com/user-attachments/assets/35babf1a-d129-48ee-8de2-6ba57206f702" />
-<img width="1897" height="921" alt="Screenshot 2026-12-17 021439" src="https://github.com/user-attachments/assets/88099d66-b322-4d26-9b10-3e4f3a8acaba" />
-<img width="1917" height="910" alt="Screenshot 2026-12-17 021426" src="https://github.com/user-attachments/assets/e3c43ca2-16b0-4f57-b3e9-a3a6b7317ebe" />
-<img width="1917" height="912" alt="Screenshot 2026-12-17 021412" src="https://github.com/user-attachments/assets/386775bb-fc7b-4c81-b571-e6cff92cbf55" />
-<img width="1897" height="917" alt="Screenshot 2026-12-17 021354" src="https://github.com/user-attachments/assets/e5ab636d-715d-4df4-aac9-609386e57d1e" />
-<img width="1901" height="917" alt="Screenshot 2026-12-17 021339" src="https://github.com/user-attachments/assets/fbd0a588-e787-441c-919e-0cc02f02eef9" />
+
