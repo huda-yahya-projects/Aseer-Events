@@ -1,83 +1,114 @@
-﻿# فعاليات عسير
+# Aseer Events | فعاليات عسير
 
-يعمل تطبيق Flask محليًا على SQLite. في Vercel يستخدم PostgreSQL وCloudinary. لا يبدأ ترحيل البيانات عند تشغيل التطبيق أو بنائه.
+A full-stack web application designed to help users discover tourism destinations, cultural attractions, and events across the Aseer region, Saudi Arabia.
 
-## التطوير المحلي
+## Live Demo
 
-نفّذ الأوامر داخل مجلد المشروع في PowerShell. أنشئ البيئة فقط إذا لم تكن موجودة.
+[Explore Aseer Events](https://aseer-events-five.vercel.app/)
 
-    python -m venv venv
-    .\venv\Scripts\python.exe -m pip install -r requirements.txt
-    .\venv\Scripts\python.exe app.py
+## Project Showcase
 
-- [الموقع المحلي](http://127.0.0.1:5000/)
-- [دخول الإدارة](http://127.0.0.1:5000/admin/login)
+<!-- Upload your demo video here -->
 
-الوضع المحلي الافتراضي يستخدم aseer_events.db بجانب app.py وصور static/images/uploads حتى عند وجود جميع متغيرات Neon. أبقِ ASEER_ENV=local ولا تضبط VERCEL محليًا. المفتاح المؤقت المحلي يُنهي الجلسات عند إعادة التشغيل. عند الحاجة لحساب محلي جديد فقط شغّل الأمر التالي واختر كلمة مرور من 12 إلى 256 حرفًا. لن تظهر عند الكتابة.
+## Project Overview
 
-    .\venv\Scripts\python.exe -m flask --app app create-admin
+Aseer Events combines local identity with modern web technologies to provide an interactive, responsive, and user-friendly experience.
 
-ينقل الاستيراد حساب المدير الحالي ببصمة كلمة المرور. لا حاجة لإنشاء حساب بديل أو حفظ كلمة المرور في Vercel.
+The project was developed to apply software engineering concepts and solve real-world technical challenges, from initial design to cloud deployment.
 
-## الإعداد الآمن
+## Challenges & Solutions
 
-من إعدادات مشروع aseer-events في Vercel افتح Environment Variables وحدد Production. لا تشارك القيم في المحادثة أو ملفات المصدر. استخدم متغيرات منفصلة للمعاينة مع فرع Neon مستقل وبيئة صور مستقلة.
-
-| المتغير | الاستخدام |
+| Challenge | Solution |
 |---|---|
-| ASEER_ENV | اضبطه على production في Vercel احتياطًا. يكتشف التطبيق أيضًا VERCEL=1 تلقائيًا |
-| STORAGE_DATABASE_URL | الخيار الأول لتشغيل التطبيق، ويفضّل الاتصال المجمّع من تكامل Neon |
-| DATABASE_URL | الخيار الثاني للتوافق مع الإعداد السابق. لا حاجة لتكرار رابط التكامل بهذا الاسم |
-| STORAGE_DATABASE_URL_UNPOOLED | الرابط المباشر للترحيل، وهو الخيار الأخير لتشغيل التطبيق إذا غاب الرابطان السابقان |
-| SECRET_KEY | مفتاح عشوائي ثابت خاص بالبيئة. يولّد الأمر أدناه قيمة جديدة محليًا |
-| CLOUDINARY_CLOUD_NAME | اسم بيئة الصور من Cloudinary |
-| CLOUDINARY_API_KEY | مفتاح API من Cloudinary |
-| CLOUDINARY_API_SECRET | السر المقابل للمفتاح |
-| VERCEL_SUPPORT_LARGE_REQUEST_BODY | القيمة 1 مع ذاكرة Performance بحجم 4GB لدعم كامل حد الرفع 5 ميغابايت عند توفر الميزة التجريبية |
+| Manual content updates | Admin Dashboard and CRUD operations |
+| Non-persistent local storage | Migration from SQLite to PostgreSQL using Neon |
+| Local media storage limitations | Cloudinary integration |
+| Homepage updates requiring redeployment | Content Management System (CMS) |
+| Sensitive credentials | Environment Variables |
+| Application deployment | GitHub and Vercel |
 
-    .\venv\Scripts\python.exe -c "import secrets; print(secrets.token_urlsafe(48))"
+## Key Features
 
-لا تضبط FLASK_DEBUG في الإنتاج. يُلزم التطبيق اتصالًا مشفرًا بقاعدة الإنتاج وجلسات HTTPS ويفعّل حماية CSRF. يحفظ عدّاد محاولات الدخول في PostgreSQL عبر نسخ التطبيق باستخدام بصمة عنوان الزائر. الحد خمس محاولات في الدقيقة. محليًا يعمل الحد في ذاكرة العملية.
+- Responsive web design
+- Modern Bento Grid layout
+- Arabic interface with RTL support
+- Event search and filtering
+- Destination details and map links
+- Ratings and feedback
+- Admin authentication
+- Event management using CRUD operations
+- Homepage content management
+- Image and video background management
+- Cloud database and media storage
 
-## قبل الترحيل
+## Tech Stack
 
-1. تأكد من اختيار مشروع Neon الصحيح والفرع واسم القاعدة الفعلي في نافذة Connect. قد يختلف اسم القاعدة عن اسم مشروع Neon. يجب أن يكون مخطط public في الهدف فارغًا. افحصه دون حذف أي جداول.
-2. أوقف إدخال البيانات مؤقتًا وخذ نسخة حديثة من SQLite ومجلد الصور. يقرأ البرنامج نسخة متسقة من البيانات. التغييرات اللاحقة لن تنتقل تلقائيًا.
-3. نفّذ الفحص المحلي الآتي. لا يحتاج لأي مفاتيح ولا يتصل بالشبكة.
+| Layer | Technologies |
+|---|---|
+| Frontend | HTML, CSS, JavaScript |
+| Backend | Python, Flask |
+| Local Database | SQLite |
+| Production Database | PostgreSQL, Neon |
+| Media Storage | Cloudinary |
+| Version Control | Git, GitHub |
+| Deployment | Vercel |
+| AI-Assisted Development | OpenAI Codex |
 
-    .\venv\Scripts\python.exe migrate_neon.py
+## System Architecture
 
-4. بعد الموافقة فقط، ضع STORAGE_DATABASE_URL_UNPOOLED ومتغيرات Cloudinary الثلاثة في بيئة تنفيذ الترحيل المحلية أو في ملف .env خاص مستبعد من Git. إعدادات Vercel لا تنتقل تلقائيًا إلى جهازك. يجب أن يشير الرابط المباشر إلى نفس القاعدة والفرع المستخدمين في التطبيق، مع صلاحية إنشاء الجداول. احتفظ بخيارات الأمان التي يوفرها Neon وبخيار sslmode=require أو أقوى لكل الاتصالات. يمكن استخدام MIGRATION_DATABASE_URL كبديل مباشر عند غياب STORAGE_DATABASE_URL_UNPOOLED. لا تستخدم أداة الترحيل STORAGE_DATABASE_URL أو DATABASE_URL، وتتوقف إذا غاب الرابط المباشر أو كان المضيف يحمل علامة Neon المجمّعة -pooler.
-5. الأمر التالي **يكتب فعليًا** في الخدمات الخارجية. لا تشغّله قبل الموافقة. راجع المضيف والقاعدة المعروضين ثم اكتب IMPORT فقط بعد التحقق.
+```mermaid
+flowchart TD
+    A[Visitors] --> C[Frontend]
+    B[Admin Dashboard] --> D[Flask Backend]
+    C <--> D
+    D <--> E[Neon PostgreSQL]
+    D <--> F[Cloudinary]
+    G[GitHub] --> H[Vercel]
+    H --> D
+```
 
-    .\venv\Scripts\python.exe migrate_neon.py --apply
+## Software Engineering Concepts
 
-6. يقارن المستورد كل سجل قبل اعتماد المعاملة ويضبط تسلسلات المعرّفات. يحفظ الأرشيف وإعدادات الإخفاء والحقول والتواريخ والتقييمات التاريخية غير الموثقة. لا تظهر سجلات verified=0 في الإحصاءات. الصور المرفوعة فقط تُنسخ بأسماء مشتقة من محتواها إلى aseer-events/import وتتغير مساراتها في PostgreSQL فقط. الملفات الأصلية لا تُحذف.
-7. عند فشل النقل تتراجع معاملة PostgreSQL. Cloudinary خدمة منفصلة، وقد تبقى صور من محاولة لم تكتمل. تكرار المحاولة يستخدم نفس المعرّفات دون الكتابة فوقها. بعد نجاح النقل تتجاهل الأداة النسخة المطابقة وترفض مصدرًا مختلفًا بدل دمج البيانات أو استبدالها. هذه أداة استيراد أولي وليست مزامنة مستمرة.
-8. أزل متغيرات الترحيل المحلية بعد الانتهاء. احتفظ بالنسخ الخاصة خارج Git. لا ترفع قاعدة البيانات أو النسخ الاحتياطية أو .env أو مفاتيح الخدمات.
+- Requirements Analysis
+- UI/UX Design
+- Full-Stack Development
+- Database Management and Migration
+- Authentication and Authorization
+- Content Management Systems
+- Cloud Integration
+- Version Control
+- Testing and Debugging
+- Application Deployment
 
-## تجهيز Vercel بعد الموافقة على النشر
+## AI-Assisted Development
 
-- اجعل المجلد الذي يحتوي app.py وvercel.json هو Root Directory. اختر Flask واترك إعدادات البناء للملف vercel.json. لا تضف أمر الترحيل إلى البناء ولا تضع أمر تشغيل خادم التطوير هناك.
-- ينفّذ البناء prepare_static.py لنسخ الموارد العامة إلى public/static من دون الصور المرفوعة. تبقى روابط /static كما هي، ويُخدم الفيديو من CDN. راجع [دليل Flask على Vercel](https://vercel.com/docs/frameworks/backend/flask).
-- حد الطلب الافتراضي 4.5 MB وقد يُرفض الملف قبل وصوله إلى Flask. لدعم صور 5 ميغابايت راجع [خيار الطلبات الكبيرة](https://vercel.com/changelog/vercel-functions-now-support-request-bodies-up-to-20mib) وتحقق من التكلفة قبل تفعيله. يبقى حد التطبيق 5 ميغابايت للصورة و6 للطلب.
-- اختبر في بيئة معاينة معزولة قبل الإنتاج. تحقق من الدخول والبحث والتصفية والصور والفيديو والخطوط وعمليات الإدارة والتقييمات، ثم أعد فتح الموقع للتحقق من استمرارية البيانات. لا توجّه المعاينة إلى إنتاج Neon.
-- لا تُعِد توجيه المستخدمين تلقائيًا إلى SQLite عند فشل الاتصال. أوقف الكتابة وراجع نسخة احتياطية حديثة من PostgreSQL قبل أي استعادة حتى لا تضيع بيانات ما بعد النشر.
+OpenAI Codex was used as a programming assistant throughout development, supporting code implementation, debugging, technical problem-solving, and system integration.
 
-## الاختبارات
+Project requirements, design decisions, technology selection, and development direction were guided by the project developer.
 
-    .\venv\Scripts\python.exe -m unittest discover -s tests -v
-    .\venv\Scripts\python.exe -m pip check
+## Developer
 
-تعمل الاختبارات على مجلدات مؤقتة مع نسخة من قاعدة ما قبل الترحيل المحلي أو بيانات تجريبية عند غياب النسخة. تُحاكي خدمة Cloudinary دون إرسال طلبات خارجية.
+**Huda Asiri**
 
-اختبار التكامل الاختياري tests/postgres_local.py يحتاج خادم PostgreSQL محليًا على 127.0.0.1:55782 بدور tester قادر على إنشاء قاعدة مؤقتة ومتغير PGPASSWORD محلي. ينشئ قاعدة اختبار عشوائية ويحذفها بعد الانتهاء، ولا يستخدم رابط Neon. يقرأ نسخة بيانات SQLite ويختبر الترحيل والإدارة والصور بمحاكاة التخزين الخارجي.
+Computer Science Graduate
 
-## إعدادات الموقع
+## Disclaimer
 
-من لوحة الإدارة افتح /admin/settings. تُعرض الخلفية والنصوص الأصلية حتى أول حفظ. اختر صورة أو فيديو وجرّب المعاينة، ثم احفظ. يمكنك التبديل بين آخر صورة وآخر فيديو بترك حقل الرفع فارغًا. لا يُرسل الملف عند المعاينة. يرى الزائر التغيير عند فتح الصفحة أو تحديثها.
+This is an independent personal project developed for educational and portfolio purposes. It is not an official tourism platform or a commercial service.
 
-- حجم ملف الخلفية الأقصى 4,000,000 بايت. الصور الثابتة JPEG وPNG وWebP حتى 16 مليون بكسل. الفيديو MP4 بترميز H.264 وألوان 4:2:0 حتى 30 ثانية و1080p و1800 إطار. يُستخرج الغلاف تلقائيًا.
-- في SQLite يُنشأ جدول site_settings محليًا عند التشغيل. التخزين المحلي تحت static/images/uploads/backgrounds. في الإنتاج تُستخدم إعدادات Cloudinary الموجودة والملفات تحت aseer-events/backgrounds. تبقى الملفات القديمة دون حذف تلقائي.
-- قبل نشر الميزة لأول مرة وبعد الموافقة فقط، خذ نسخة من قاعدة الإنتاج ونفّذ backend/site_settings.sql مرة واحدة على فرع Neon المقصود. يحتاج دور التطبيق إلى SELECT وINSERT وUPDATE لهذا الجدول. لا تُشغّل مستورد البيانات القديم لهذه الخطوة. لا يغيّر بناء التطبيق مخطط PostgreSQL.
-- إذا حفظ مدير آخر تغييرات أثناء التحرير، حدّث صفحة الإعدادات قبل إعادة المحاولة. إبقاء نصوص الخلفية قصيرة يحسن قراءتها في الشاشات الصغيرة.
+All third-party images and videos remain the property of their respective owners.
+
+---
+
+## Installation & Configuration<img width="1892" height="907" alt="Screenshot 2026-12-17 021313" src="https://github.com/user-attachments/assets/05203803-e05f-4889-853e-fbcb287d1d0f" />
+<img width="1917" height="911" alt="Screenshot 2026-12-17 021240" src="https://github.com/user-attachments/assets/844c19d3-1459-442d-bf8f-1028dfe462ab" />
+<img width="1912" height="918" alt="Screenshot 2026-12-17 021218" src="https://github.com/user-attachments/assets/c8662731-d70c-44aa-a283-85f77f43c2b2" />
+<img width="1917" height="917" alt="Screenshot 2026-12-17 021147" src="https://github.com/user-attachments/assets/9275d5cb-62b3-4032-9122-33710f5e969b" />
+<img width="1917" height="926" alt="Screenshot 2026-12-17 021133" src="https://github.com/user-attachments/assets/c9e73a57-89d5-400a-b5bd-d99db027cccd" />
+<img width="1916" height="922" alt="Screenshot 2026-12-17 021517" src="https://github.com/user-attachments/assets/100dbd1d-febe-4154-ba9e-446cda375207" />
+<img width="1897" height="915" alt="Screenshot 2026-12-17 021456" src="https://github.com/user-attachments/assets/35babf1a-d129-48ee-8de2-6ba57206f702" />
+<img width="1897" height="921" alt="Screenshot 2026-12-17 021439" src="https://github.com/user-attachments/assets/88099d66-b322-4d26-9b10-3e4f3a8acaba" />
+<img width="1917" height="910" alt="Screenshot 2026-12-17 021426" src="https://github.com/user-attachments/assets/e3c43ca2-16b0-4f57-b3e9-a3a6b7317ebe" />
+<img width="1917" height="912" alt="Screenshot 2026-12-17 021412" src="https://github.com/user-attachments/assets/386775bb-fc7b-4c81-b571-e6cff92cbf55" />
+<img width="1897" height="917" alt="Screenshot 2026-12-17 021354" src="https://github.com/user-attachments/assets/e5ab636d-715d-4df4-aac9-609386e57d1e" />
+<img width="1901" height="917" alt="Screenshot 2026-12-17 021339" src="https://github.com/user-attachments/assets/fbd0a588-e787-441c-919e-0cc02f02eef9" />
