@@ -80,15 +80,15 @@ flowchart TD
 - Testing and Debugging
 - Application Deployment
 
-## AI-Assisted Development
+##Development Approach
 
-OpenAI Codex was used as a programming assistant throughout development, supporting code implementation, debugging, technical problem-solving, and system integration.
+I developed Aseer Events as a personal software engineering project, focusing on requirements analysis, UI/UX design, system architecture, and technical problem-solving.
 
-Project requirements, design decisions, technology selection, and development direction were guided by the project developer.
+OpenAI Codex was used as a development tool to support implementation, debugging, and code improvements.
 
 ## Developer
 
-**Huda Asiri**
+**Huda Yahya**
 
 Computer Science Graduate
 
