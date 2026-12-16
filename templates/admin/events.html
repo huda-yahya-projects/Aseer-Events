@@ -1,0 +1,11 @@
+{% extends "admin/base.html" %}
+{% block body %}
+<header><h1>الفعاليات</h1><a class="btn" href="/admin/events/new">＋ إضافة فعالية</a></header>
+<form class="row"><input name="q" aria-label="بحث" placeholder="ابحث بالاسم أو المكان" value="{{request.args.get('q','')}}">
+<select name="category" aria-label="التصنيف"><option value="">كل التصنيفات</option>{% for n in categories %}<option {{'selected' if request.args.get('category')==n}}>{{n}}</option>{% endfor %}</select><button>بحث</button></form>
+<section>{% for e in events %}<div class="row"><img src="{{ image_url(e.image) }}" alt="">
+<a href="/admin/events/{{e.id}}">{{e.name}}</a><small>{{e.category}} • {{'مؤرشفة' if e.deleted else 'منشورة'}}</small>
+<a href="/admin/events/{{e.id}}/edit">تعديل</a>
+<form method="post" action="/admin/events/{{e.id}}/{{'restore' if e.deleted else 'archive'}}">{{token()}}<button class="soft" data-confirm>{{'استعادة' if e.deleted else 'أرشفة'}}</button></form></div>
+{% else %}لا توجد نتائج{% endfor %}</section>
+{% endblock %}

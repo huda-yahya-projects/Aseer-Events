@@ -1,96 +1,10 @@
-from flask import Flask, render_template, request, redirect
-import sqlite3
+﻿import os
+from flask import abort, redirect, render_template, request
+from backend import db
+from backend.config import SOCIAL_LINKS
+from backend.init import create_app
 
-app = Flask(__name__)
-
-DB_PATH = "/tmp/aseer_events.db"
-
-
-# =========================
-# Database
-# =========================
-
-def init_db():
-
-    conn = sqlite3.connect(DB_PATH)
-
-    conn.execute("""
-        CREATE TABLE IF NOT EXISTS feedback (
-            id INTEGER PRIMARY KEY AUTOINCREMENT,
-            event_id INTEGER NOT NULL,
-            rating INTEGER NOT NULL,
-            comment TEXT,
-            created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
-        )
-    """)
-
-    conn.commit()
-    conn.close()
-
-
-init_db()
-
-
-# =========================
-# Events Data
-# =========================
-
-events = [
-
-    {
-        "id": 1,
-        "name": "حفل محمد حماقي",
-        "category": "حفلات",
-        "date": "14 August",
-        "city": "Abha",
-        "location": "مسرح طلال مداح - قرية المفتاحة، أبها",
-        "map_link": "https://www.google.com/maps/search/مسرح+طلال+مداح+قرية+المفتاحة+أبها",
-        "description": "حفل غنائي للفنان محمد حماقي ضمن فعاليات صيف عسير.",
-        "image": "hamaki.jpeg",
-        "link": "#"
-    },
-
-    {
-        "id": 2,
-        "name": "نَفَس",
-        "category": "فعاليات",
-        "date": "9 July - 31 August",
-        "city": "Abha",
-        "location": "أبها",
-        "map_link": "https://maps.app.goo.gl/jweoRosAKqqXJXSk7?g_st=ic",
-        "description": "فعالية موسمية تجمع بين التجارب والترفيه في أجواء عسير.",
-        "image": "nafas.jpeg",
-        "link": "#"
-    },
-
-    {
-        "id": 3,
-        "name": "سڤن أبها",
-        "category": "فعاليات",
-        "date": "Ongoing",
-        "city": "Abha",
-        "location": "أبها",
-        "map_link": "https://maps.app.goo.gl/2eQRvjPPQR1TFjcx7?g_st=ic",
-        "description": "وجهة ترفيهية تضم تجارب وأنشطة متنوعة للعائلات والشباب والزوار.",
-        "image": "seven-abha.jpeg",
-        "link": "#"
-    },
-
-    {
-        "id": 4,
-        "name": "حفل عايض وأميمة طالب",
-        "category": "حفلات",
-        "date": "21 August",
-        "city": "Abha",
-        "location": "مسرح طلال مداح - قرية المفتاحة، أبها",
-        "map_link": "https://www.google.com/maps/search/مسرح+طلال+مداح+قرية+المفتاحة+أبها",
-        "description": "ليلة استثنائية تجمع الفنان عايض والفنانة أميمة طالب ضمن فعاليات صيف عسير.",
-        "image": "ayed-omaimah.jpeg",
-        "link": "#"
-    }
-
-]
-
+app = create_app()
 
 # =========================
 # Home + Filter
@@ -101,20 +15,24 @@ def home():
 
     category = request.args.get("category", "").strip()
 
-    filtered_events = events
+    filtered_events = db.get_events(category)
+    all_events = db.get_events()
+    ratings = db.get_rating_summary()
 
-    if category:
-
-        filtered_events = [
-            event
-            for event in filtered_events
-            if event["category"] == category
-        ]
+    landscape = "images/aseer-landscape.jpg"
+    if not app.config["DATABASE_URL"] and not os.path.exists(os.path.join(app.static_folder, landscape)):
+        landscape = None
 
     return render_template(
         "index.html",
         events=filtered_events,
-        category=category
+        all_events=all_events,
+        category=category,
+        categories=db.categories(),
+        cities=db.cities(),
+        social=SOCIAL_LINKS,
+        ratings=ratings,
+        landscape=landscape,
     )
 
 
@@ -125,34 +43,16 @@ def home():
 @app.route("/event/<int:event_id>")
 def event_details(event_id):
 
-    event = next(
-        (event for event in events if event["id"] == event_id),
-        None
-    )
+    event = db.get_event(event_id)
 
     if event is None:
         return "Event not found", 404
 
-    conn = sqlite3.connect(DB_PATH)
-
-    conn.row_factory = sqlite3.Row
-
-    event_feedbacks = conn.execute(
-        """
-        SELECT rating, comment, created_at
-        FROM feedback
-        WHERE event_id = ?
-        ORDER BY created_at DESC
-        """,
-        (event_id,)
-    ).fetchall()
-
-    conn.close()
+    event_feedbacks = db.get_event_feedback(event_id)
 
     average_rating = 0
 
     if event_feedbacks:
-
         average_rating = round(
             sum(item["rating"] for item in event_feedbacks)
             / len(event_feedbacks),
@@ -163,7 +63,8 @@ def event_details(event_id):
         "event.html",
         event=event,
         feedbacks=event_feedbacks,
-        average_rating=average_rating
+        average_rating=average_rating,
+        cities=db.cities()
     )
 
 
@@ -171,34 +72,19 @@ def event_details(event_id):
 # Submit Feedback
 # =========================
 
-@app.route(
-    "/event/<int:event_id>/feedback",
-    methods=["POST"]
-)
+@app.route("/event/<int:event_id>/feedback", methods=["POST"])
 def submit_feedback(event_id):
 
-    rating = request.form.get("rating")
+    if db.get_event(event_id) is None:
+        abort(404)
+
+    rating = request.form.get("rating", type=int)
     comment = request.form.get("comment", "").strip()
 
-    if rating:
-
-        conn = sqlite3.connect(DB_PATH)
-
-        conn.execute(
-            """
-            INSERT INTO feedback
-            (event_id, rating, comment)
-            VALUES (?, ?, ?)
-            """,
-            (
-                event_id,
-                int(rating),
-                comment
-            )
-        )
-
-        conn.commit()
-        conn.close()
+    if not rating or not 1 <= rating <= 5 or len(comment) > 500:
+        abort(400)
+    else:
+        db.add_feedback(event_id, rating, comment)
 
     return redirect(f"/event/{event_id}")
 
@@ -209,4 +95,6 @@ def submit_feedback(event_id):
 
 if __name__ == "__main__":
 
-    app.run(debug=True)
+    app.run(
+        debug=not app.config["DATABASE_URL"] and os.environ.get("FLASK_DEBUG") == "1"
+    )

@@ -1,0 +1,12 @@
+{% extends "admin/base.html" %}
+{% block body %}
+<h1>التقييمات والآراء</h1>
+<form class="row"><select name="event" aria-label="الفعالية"><option value="">كل السجلات</option>{% for e in events %}<option value="{{e.id}}" {{'selected' if request.args.get('event')==e.id|string}}>{{e.name}}</option>{% endfor %}</select>
+<select name="rating" aria-label="التقييم"><option value="">كل التقييمات</option>{% for i in range(1,6) %}<option value="{{i}}" {{'selected' if request.args.get('rating')==i|string}}>{{i}} ★</option>{% endfor %}</select><button>تصفية</button></form>
+<section>{% for f in reviews %}<article>
+<small>{{f.created_at}} • {{f.rating}} ★</small>
+{% if f.verified %}<h2>{{f.name}}</h2>
+<form method="post" action="/admin/feedback/{{f.id}}/{{'show' if f.hidden else 'hide'}}">{{token()}}<button class="soft">{{'استعادة' if f.hidden else 'إخفاء'}}</button></form>
+{% else %}<h2>سجل تاريخي غير موثّق • الرقم السابق {{f.event_id}}</h2><small>معزول عن العرض والإحصاءات</small>{% endif %}
+<p dir="auto">{{f.comment or 'بلا تعليق'}}</p></article>{% else %}لا توجد نتائج{% endfor %}</section>
+{% endblock %}

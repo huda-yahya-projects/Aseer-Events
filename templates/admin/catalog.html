@@ -1,0 +1,4 @@
+<form method="post" class="row">{{token()}}<input name="name" aria-label="اسم جديد" placeholder="اسم جديد" maxlength="80" required><button>إضافة</button></form>
+<section>{% for item in items %}<form method="post" class="row">{{token()}}<input type="hidden" name="id" value="{{item.id}}">
+<input name="name" aria-label="الاسم" required maxlength="80" value="{{item.name}}"><button>حفظ</button>
+<button name="action" value="{{'restore' if item.deleted else 'delete'}}" class="soft" data-confirm>{{'استعادة من الأرشيف' if item.deleted else 'أرشفة'}}</button></form>{% endfor %}</section>

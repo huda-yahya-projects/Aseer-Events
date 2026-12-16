@@ -1,0 +1,15 @@
+{% extends "admin/base.html" %}
+{% block body %}
+<h1>{{'تعديل الفعالية' if e.id else 'إضافة فعالية'}}</h1>
+<section><form method="post" enctype="multipart/form-data">{{token()}}
+<div class="pair"><div>
+{% for k,label in [('name','اسم الفعالية'),('location','المكان'),('date','التاريخ المعروض'),('map_link','رابط الخريطة'),('link','رابط الحجز')] %}
+<label>{{label}}<input name="{{k}}" value="{{e.get(k,'')}}" {{'required' if k in ['name','location']}}></label>{% endfor %}
+<label>الوصف<textarea name="description" rows="5" maxlength="5000">{{e.get('description','')}}</textarea></label></div>
+<div><label>المدينة<select required name="city">{% for k,n in cities.items() %}<option value="{{k}}" {{'selected' if e.city==k}}>{{n}}</option>{% endfor %}</select></label>
+<label>التصنيف<select required name="category">{% for n in categories %}<option {{'selected' if e.category==n}}>{{n}}</option>{% endfor %}</select></label>
+<label>بداية العد التنازلي بتوقيت الرياض<input type="datetime-local" name="start" value="{{(e.start or '')[:16]}}"></label>
+<label>صورة الفعالية • حتى ٥ ميغابايت<input type="file" name="image" accept="image/jpeg,image/png,image/webp" {{'required' if not e.image}}></label>
+<img class="preview" alt="معاينة" {% if e.image %}src="{{ image_url(e.image) }}"{% else %}hidden{% endif %}></div></div>
+<button>حفظ الفعالية</button> <a href="/admin/events">إلغاء</a></form></section>
+{% endblock %}

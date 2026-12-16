@@ -1,861 +1,778 @@
 /* =========================
-   General
+   1. Fonts & Theme
+========================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;500;600;700&display=swap');
+
+@font-face {
+    font-family: 'Thmanyah';
+    src: url('fonts/thmanyah-serif-display-Regular.woff2') format('woff2');
+    font-weight: 400;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Thmanyah';
+    src: url('fonts/thmanyah-serif-display-Bold.woff2') format('woff2');
+    font-weight: 700;
+    font-display: swap;
+}
+
+@view-transition {
+    navigation: auto;
+}
+
+:root {
+    --bg: #F2EFE6;
+    --card: #FAF8F2;
+    --fg: #26332A;
+    --muted: #565D57;
+    --line: #E8E5DC;
+    --green: #344D3C;
+    --hi: #2F5A40;
+    --sage: #DFE6D8;
+    --sand: #E8DCC8;
+    color-scheme: light;
+}
+
+
+/* =========================
+   2. Global Styles
 ========================= */
 
 * {
     box-sizing: border-box;
+    margin: 0;
+    padding: 0;
 }
 
 html {
     scroll-behavior: smooth;
+    background: var(--bg);
 }
 
 body {
-    margin: 0;
-    font-family: Arial, sans-serif;
-    background: #fffdf8;
-    color: #333;
+    background: var(--bg);
+    color: var(--fg);
+    font: 400 1rem/1.7 'Readex Pro', Tahoma, sans-serif;
+    overflow-x: hidden;
+}
+
+button, input, select, textarea {
+    font-family: inherit;
 }
 
 a {
     color: inherit;
-}
-
-
-/* =========================
-   Navigation
-========================= */
-
-.navbar {
-    height: 90px;
-    padding: 0 8%;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-
-    background: white;
-    border-bottom: 1px solid #eeeeee;
-}
-
-.logo {
-    color: #35336f;
-    font-size: 30px;
-    font-weight: 800;
-}
-
-.nav-links {
-    display: flex;
-    gap: 35px;
-}
-
-.nav-links a {
-    color: #35336f;
     text-decoration: none;
-    font-size: 16px;
-    font-weight: 700;
 }
 
-.nav-links a:hover {
-    color: #e8750c;
+[hidden] {
+    display: none !important;
 }
 
-
-/* =========================
-   Hero
-========================= */
-
-.hero {
-    min-height: 520px;
-    padding: 100px 8%;
-
-    display: flex;
-    align-items: center;
-
-    background: #fffaf0;
-
-    position: relative;
-    overflow: hidden;
-}
-
-.hero::after {
-    content: "";
-    position: absolute;
-
-    width: 500px;
-    height: 500px;
-
-    right: -180px;
-    bottom: -250px;
-
-    background: #f5dfd7;
-
-    border-radius: 50%;
-}
-
-.hero-content {
-    max-width: 800px;
-    position: relative;
-    z-index: 1;
-}
-
-.subtitle {
-    color: #c96932;
-    font-size: 15px;
-    font-weight: 800;
-    letter-spacing: 4px;
-    margin-bottom: 25px;
-}
-
-.hero h1 {
-    margin: 0 0 25px;
-
-    color: #35336f;
-
-    font-size: 70px;
-    line-height: 1.05;
-    font-weight: 800;
-}
-
-.hero h1 span {
-    color: #e8750c;
-}
-
-.description {
-    max-width: 700px;
-
-    color: #666;
-
-    font-size: 19px;
-    line-height: 1.7;
-
-    margin-bottom: 30px;
-}
-
-
-/* =========================
-   Buttons
-========================= */
-
-.button {
-    display: inline-block;
-
-    padding: 16px 28px;
-
-    background: #e8750c;
-    color: white;
-
-    text-decoration: none;
-
-    border-radius: 12px;
-
-    font-size: 16px;
-    font-weight: 700;
-
-    transition: 0.2s ease;
-}
-
-.button:hover {
-    background: #c85f08;
-    transform: translateY(-2px);
-}
-
-
-/* =========================
-   Events Section
-========================= */
-
-.events-section {
-    padding: 90px 8%;
-    background: white;
-}
-
-.search-form {
-    max-width: 1000px;
-    margin: 0 auto 80px;
-
-    display: flex;
-    gap: 15px;
-    align-items: center;
-}
-
-.search-form input,
-.search-form select {
-    flex: 1;
-
-    height: 55px;
-
-    padding: 0 18px;
-
-    border: 1px solid #dddddd;
-    border-radius: 12px;
-
-    background: white;
-
-    font-size: 15px;
-    color: #444;
-}
-
-.search-form input:focus,
-.search-form select:focus {
-    outline: none;
-    border-color: #e8750c;
-}
-
-.search-form button {
-    height: 55px;
-
-    padding: 0 28px;
-
-    border: none;
-    border-radius: 12px;
-
-    background: #e8750c;
-    color: white;
-
-    font-size: 15px;
-    font-weight: 700;
-
-    cursor: pointer;
-}
-
-.search-form button:hover {
-    background: #c85f08;
-}
-
-
-/* =========================
-   Section Title
-========================= */
-
-.section-title {
-    margin-bottom: 45px;
-}
-
-.section-title .subtitle {
-    margin-bottom: 15px;
-}
-
-.section-title h2 {
-    margin: 0;
-
-    color: #35336f;
-
-    font-size: 55px;
-    line-height: 1.1;
-}
-
-.section-title p {
-    color: #666;
-}
-
-
-/* =========================
-   Events Container
-========================= */
-
-.events-container {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 25px;
-}
-
-
-/* =========================
-   Event Card
-========================= */
-
-.event-card {
-    display: flex;
-    gap: 25px;
-
-    padding: 28px;
-
-    background: #fffdf8;
-
-    border: 1px solid #eeeeee;
-    border-radius: 18px;
-
-    transition: 0.2s ease;
-}
-
-.event-card:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 12px 30px rgba(53, 51, 111, 0.08);
-}
-
-.event-date {
-    min-width: 100px;
-
-    color: #35336f;
-
-    font-size: 14px;
-    font-weight: 700;
-    text-transform: uppercase;
-}
-
-.event-date span {
-    display: block;
-
-    color: #e8750c;
-
-    font-size: 30px;
-    margin-bottom: 5px;
-}
-
-.event-info {
-    flex: 1;
-}
-
-.event-category {
-    display: inline-block;
-
-    padding: 6px 12px;
-
-    background: #f5dfd7;
-    color: #35336f;
-
-    border-radius: 20px;
-
-    font-size: 12px;
-    font-weight: 700;
-}
-
-.event-info h3 {
-    margin: 12px 0 10px;
-
-    color: #35336f;
-
-    font-size: 24px;
-}
-
-.event-info p {
-    margin: 0 0 15px;
-
-    color: #666;
-
-    line-height: 1.7;
-}
-
-.event-location {
-    color: #666;
-    font-size: 14px;
-    margin-bottom: 15px;
-}
-
-.details-link {
-    color: #e8750c;
-
-    text-decoration: none;
-
-    font-size: 14px;
-    font-weight: 700;
-}
-
-.details-link:hover {
-    color: #35336f;
-}
-
-
-/* =========================
-   No Events
-========================= */
-
-.no-events {
-    padding: 60px;
-
-    text-align: center;
-
-    background: #fffdf8;
-
-    border-radius: 18px;
-}
-
-.no-events h3 {
-    color: #35336f;
+:focus-visible {
+    outline: 2px solid var(--hi);
+    outline-offset: 3px;
 }
-
-.no-events p {
-    color: #777;
-}
-
-
-/* =========================
-   About
-========================= */
-
-.about {
-    padding: 100px 8%;
-
-    background: #fffaf0;
-
-    text-align: center;
-}
-
-.about h2 {
-    color: #35336f;
-
-    font-size: 45px;
-
-    margin: 10px 0 20px;
-}
-
-.about p:last-child {
-    max-width: 700px;
-
-    margin: auto;
-
-    color: #666;
-
-    font-size: 18px;
-    line-height: 1.8;
-}
-
-
-/* =========================
-   Event Details Page
-========================= */
-
-.event-details-page {
-    max-width: 1100px;
-
-    margin: 0 auto;
-
-    padding: 70px 30px;
-}
-
-.back-link {
-    display: inline-block;
-
-    margin-bottom: 30px;
-
-    color: #35336f;
-
-    text-decoration: none;
-
-    font-weight: 700;
-}
-
-.back-link:hover {
-    color: #e8750c;
-}
-
-.details-card {
-    background: white;
-
-    border-radius: 22px;
-
-    overflow: hidden;
-
-    box-shadow: 0 15px 45px rgba(53, 51, 111, 0.08);
-}
-
-.details-image {
-    width: 100%;
-}
-
-.details-image img {
-    display: block;
-
-    width: 100%;
-    max-height: 500px;
-
-    object-fit: cover;
-}
-
-.details-content {
-    padding: 45px;
-}
-
-.details-content h1 {
-    margin: 15px 0 30px;
-
-    color: #35336f;
-
-    font-size: 48px;
-}
-
-.details-info {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-
-    gap: 30px;
-
-    padding: 25px 0;
-
-    border-top: 1px solid #eeeeee;
-    border-bottom: 1px solid #eeeeee;
-}
-
-.details-info div {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-}
-
-.details-info span {
-    color: #888;
-
-    font-size: 12px;
-    font-weight: 700;
-    letter-spacing: 1px;
-}
-
-.details-info strong {
-    color: #444;
-
-    font-size: 16px;
-}
-
-
-/* =========================
-   Google Maps Button
-========================= */
-
-.map-link {
-    display: inline-block;
-
-    margin-top: 14px;
-
-    padding: 12px 20px;
-
-    background: #e8750c !important;
-    color: #ffffff !important;
-
-    text-decoration: none !important;
-
-    border-radius: 10px;
-
-    font-size: 14px;
-    font-weight: 700;
-
-    transition: all 0.2s ease;
-}
-
-.map-link:hover {
-    background: #c85f08 !important;
-
-    transform: translateY(-2px);
-}
-
-
-/* =========================
-   Event Description
-========================= */
-
-.details-description {
-    margin-top: 35px;
-}
-
-.details-description h3 {
-    color: #35336f;
-
-    font-size: 28px;
-
-    margin-bottom: 15px;
-}
-
-.details-description p {
-    color: #555;
-
-    font-size: 18px;
-
-    line-height: 1.8;
-}
-
-
-/* =========================
-   Official Event Button
-========================= */
-
-.details-button {
-    display: inline-block;
-
-    margin-top: 25px;
-
-    padding: 14px 24px;
-
-    background: #e8750c;
-    color: white;
-
-    text-decoration: none;
-
-    border-radius: 10px;
-
-    font-weight: 700;
-
-    transition: 0.2s ease;
-}
-
-.details-button:hover {
-    background: #c85f08;
-
-    transform: translateY(-2px);
-}
-
-
-/* =========================
-   Event Feedback
-========================= */
-
-.feedback-section {
-    margin-top: 50px;
-
-    padding-top: 35px;
-
-    border-top: 1px solid #eeeeee;
-}
-
-.feedback-section h3 {
-    color: #35336f;
-
-    font-size: 28px;
-
-    margin-bottom: 8px;
-}
-
-.feedback-subtitle {
-    color: #777;
-
-    margin-bottom: 25px;
-}
-
-.rating-summary {
-    display: flex;
-
-    align-items: center;
-
-    gap: 15px;
-
-    margin-bottom: 25px;
-}
-
-.rating-summary strong {
-    color: #e8750c;
-
-    font-size: 20px;
-}
-
-.rating-summary span {
-    color: #777;
-}
-
-
-/* =========================
-   Feedback Form
-========================= */
-
-.feedback-form {
-    max-width: 700px;
-}
-
-.feedback-form > label {
-    display: block;
-
-    margin-bottom: 10px;
-
-    color: #444;
 
+h1, h2, h3 {
     font-weight: 600;
 }
 
-.stars {
-    display: flex;
-
-    gap: 8px;
-
-    margin-bottom: 20px;
+h1 {
+    font-size: clamp(2rem, 5vw, 3.8rem);
+    line-height: 1.3;
 }
 
-.stars input {
+h2 {
+    font-size: 1.25rem;
+    margin-bottom: 8px;
+}
+
+p {
+    font-weight: 300;
+}
+
+p, small, dt, legend {
+    color: var(--muted);
+}
+
+.skip {
+    position: absolute;
+    top: -99px;
+}
+
+.skip:focus {
+    top: 8px;
+    z-index: 9;
+    background: var(--card);
+    padding: 8px;
+}
+
+
+/* =========================
+   3. Navigation
+========================= */
+
+.nav, main, footer {
+    max-width: 1200px;
+    margin: auto;
+    padding: 16px;
+}
+
+.nav, .nav div {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+}
+
+.nav {
+    background: var(--bg);
+    color: var(--green);
+}
+
+.nav a {
+    color: var(--green);
+}
+
+.logo {
+    font-weight: 700;
+    font-size: 1.25rem;
+}
+
+#theme {
+    display: none !important;
+}
+
+
+/* =========================
+   4. Hero Video
+========================= */
+
+.hero {
+    position: relative;
+    width: 100vw;
+    max-width: none;
+    height: 50vh;
+    min-height: 50vh;
+    margin-inline: calc(50% - 50vw);
+    margin-bottom: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    isolation: isolate;
+}
+
+.hero .bg-video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: -2;
+    pointer-events: none;
+}
+
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        transparent 20%,
+        rgba(0, 0, 0, 0.45) 100%
+    );
+    z-index: -1;
+}
+
+.hero-content {
+    text-align: center;
+    color: white;
+    padding: 25px;
+}
+
+.hero-content h1 {
+    font-size: clamp(36px, 6vw, 85px);
+    font-weight: 700;
+    margin-bottom: 20px;
+    color: white;
+}
+
+.hero-content p {
+    font-size: 20px;
+    color: white;
+    margin-bottom: 30px;
+}
+
+.video-toggle {
+    display: none !important;
+}
+
+.scroll-down {
+    position: absolute;
+    bottom: 25px;
+    color: white;
+    font-size: 32px;
+    animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(10px);
+    }
+}
+
+
+/* =========================
+   5. Bento Grid & Cards
+========================= */
+
+.bento {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    grid-auto-flow: row;
+    gap: 14px;
+}
+
+.card {
+    grid-column: span 12;
+    position: relative;
+    overflow: hidden;
+    background: var(--card);
+    color: var(--fg);
+    border: 1px solid var(--line);
+    border-radius: 22px;
+    padding: 24px;
+    box-shadow: 0 8px 24px #0000000D;
+    transition:
+        transform .3s,
+        border-color .3s,
+        opacity .6s,
+        translate .6s;
+    scroll-margin-top: 16px;
+}
+
+.card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(
+        260px at var(--x, -300px) var(--y, -300px),
+        #8db59a22,
+        transparent
+    );
+}
+
+.card:hover {
+    border-color: var(--green);
+}
+
+.wait {
+    opacity: 0;
+    translate: 0 20px;
+}
+
+.half {
+    grid-column: span 6;
+}
+
+.full, .empty {
+    grid-column: span 12;
+}
+
+
+/* =========================
+   6. Buttons
+========================= */
+
+.btn {
+    display: inline-block;
+    background: var(--green);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    padding: 10px 22px;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform .2s, filter .2s;
+}
+
+.btn:hover {
+    filter: brightness(1.15);
+}
+
+.btn:active {
+    transform: scale(.96);
+}
+
+.hero .btn {
+    background: rgba(52, 77, 60, 0.5);
+    backdrop-filter: blur(8px);
+}
+
+.chip {
+    display: inline-block;
+    margin: 4px 0 4px 6px;
+    padding: 8px 14px;
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    background: none;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+}
+
+.chip.on {
+    background: var(--green);
+    color: white;
+}
+
+
+/* =========================
+   7. Landscape Image
+========================= */
+
+.land {
+    grid-column: span 5;
+    padding: 0;
+    min-height: 300px;
+    background: #587064;
+}
+
+.land img,
+.land svg,
+.event img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform .8s;
+}
+
+.land:hover img,
+.land:hover svg,
+.event:hover img {
+    transform: scale(1.06);
+}
+
+.fog {
+    position: absolute;
+    inset: 45% -40% 10%;
+    background: #dfe8e2;
+    opacity: .22;
+    filter: blur(30px);
+    border-radius: 50%;
+    animation: drift 16s ease-in-out infinite alternate;
+}
+
+.two {
+    inset: 65% -30% -5%;
+    animation-delay: -8s;
+}
+
+@keyframes drift {
+    from {
+        translate: -12%;
+    }
+    to {
+        translate: 12%;
+    }
+}
+
+figcaption {
+    position: absolute;
+    bottom: 14px;
+    right: 18px;
+    color: white;
+    text-shadow: 0 1px 6px #000;
+}
+
+
+/* =========================
+   8. Categories
+========================= */
+
+.cats {
+    grid-column: span 7;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    background: transparent;
+    border: none;
+    box-shadow: none;
+}
+
+.cats a {
+    display: grid;
+    place-items: center;
+    padding: 10px;
+    border-radius: 18px;
+    text-align: center;
+    color: white;
+    transition: transform .3s ease;
+}
+
+.cats a:nth-child(1) {
+    background: #A46B55;
+}
+
+.cats a:nth-child(2) {
+    background: #788B68;
+}
+
+.cats a:nth-child(3) {
+    background: #B78C63;
+}
+
+.cats a:nth-child(4) {
+    background: #344D3C;
+}
+
+.cats span {
+    color: white;
+    font-size: 30px;
+    transition: transform .3s;
+}
+
+.cats span:empty {
     display: none;
 }
 
-.stars label {
-    font-size: 32px;
-
-    color: #ddd;
-
-    cursor: pointer;
-
-    transition: 0.2s;
+.cats a:hover {
+    transform: translateY(-6px);
 }
 
-.stars label:hover {
-    color: #f4c542;
-}
-
-.stars label:has(input:checked) {
-    color: #e8750c;
-}
-
-.feedback-form textarea {
-    width: 100%;
-
-    min-height: 120px;
-
-    padding: 15px;
-
-    border: 1px solid #ddd;
-
-    border-radius: 12px;
-
-    resize: vertical;
-
-    font-family: inherit;
-    font-size: 15px;
-
-    margin-bottom: 15px;
-}
-
-.feedback-form textarea:focus {
-    outline: none;
-
-    border-color: #e8750c;
-}
-
-.feedback-form .details-button {
-    border: none;
-
-    cursor: pointer;
+.cats a.on {
+    outline: 2px solid var(--green);
+    outline-offset: 3px;
 }
 
 
 /* =========================
-   Footer
+   9. Cities
+========================= */
+
+.bento .cities {
+    grid-column: 1 / -1;
+    width: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    gap: 15px;
+    padding: 25px;
+    background: var(--sage);
+    border: none;
+    box-shadow: none;
+}
+
+.cities h2 {
+    width: 100%;
+    text-align: center;
+    color: var(--green);
+}
+
+.cities .chip:not(.on) {
+    background: #F2F5EE;
+    color: var(--green);
+}
+
+
+/* =========================
+   10. Search & Filters
+========================= */
+
+.tools, .tools form {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.tools {
+    grid-column: 1 / -1;
+    background: var(--sand);
+    border: none;
+    box-shadow: none;
+}
+
+.tools h2 {
+    margin: 0 0 0 auto;
+    color: var(--green);
+}
+
+input[type=search],
+select,
+textarea {
+    background: var(--card);
+    color: var(--fg);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 10px 14px;
+    font: inherit;
+}
+
+.tools input,
+.tools select {
+    color: var(--green);
+    border-color: #D5C9B5;
+}
+
+
+/* =========================
+   11. Event Cards
+========================= */
+
+.event {
+    min-height: 400px;
+    padding: 0;
+    display: flex;
+    align-items: flex-end;
+    color: white;
+}
+
+.wide {
+    grid-column: span 8;
+}
+
+.tall {
+    grid-column: span 4;
+}
+
+.event div {
+    position: relative;
+    width: 100%;
+    padding: 56px 22px 18px;
+    background: linear-gradient(
+        transparent,
+        #000e 55%
+    );
+}
+
+.event p,
+.event small {
+    color: #eee;
+}
+
+.event:hover {
+    transform: translateY(-4px);
+}
+
+
+/* =========================
+   12. About & Feedback
+========================= */
+
+.bento #about {
+    grid-column: 1 / -1;
+    background: var(--green);
+    color: white;
+    text-align: center;
+    padding: 40px 25px;
+}
+
+#about h2,
+#about p {
+    color: white;
+}
+
+.bento #about + .half {
+    grid-column: 1 / -1;
+    background: var(--sand);
+    color: var(--green);
+    text-align: center;
+    padding: 30px;
+}
+
+#about + .half .chip {
+    background: #FAF9F6;
+    color: var(--green);
+}
+
+
+/* =========================
+   13. Event Details Page
+========================= */
+
+.back {
+    display: inline-block;
+    margin-bottom: 12px;
+    color: var(--hi);
+}
+
+.poster {
+    grid-column: span 5;
+    padding: 0;
+}
+
+.poster img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.info {
+    grid-column: span 7;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+}
+
+dt {
+    font-size: .85rem;
+}
+
+dd {
+    margin-bottom: 8px;
+}
+
+.stars {
+    border: none;
+    display: flex;
+    justify-content: flex-end;
+    flex-direction: row-reverse;
+    gap: 4px;
+}
+
+.stars legend {
+    float: right;
+}
+
+.stars input {
+    position: absolute;
+    opacity: 0;
+}
+
+.stars label {
+    font-size: 2.2rem;
+    cursor: pointer;
+    color: #777;
+}
+
+.stars input:checked ~ label,
+.stars label:hover,
+.stars label:hover ~ label {
+    color: var(--hi);
+}
+
+.stars input:focus-visible + label {
+    outline: 2px solid var(--hi);
+}
+
+textarea {
+    width: 100%;
+    margin: 10px 0;
+}
+
+blockquote {
+    border-top: 1px solid var(--line);
+    padding: 10px 0;
+    color: var(--hi);
+}
+
+.score {
+    font-size: 2rem;
+    color: var(--fg);
+}
+
+.count {
+    font-variant-numeric: tabular-nums;
+    color: var(--hi);
+}
+
+
+/* =========================
+   14. Footer
 ========================= */
 
 footer {
-    padding: 35px 20px;
-
-    background: #282653;
-
-    color: white;
-
     text-align: center;
-
-    font-size: 14px;
+    color: var(--green);
 }
 
 
 /* =========================
-   Mobile
+   15. Responsive Design
 ========================= */
 
-@media (max-width: 768px) {
+@media (max-width: 900px) {
 
-    .navbar {
-        height: auto;
-
-        padding: 22px 25px;
-
-        flex-direction: column;
-
-        gap: 18px;
+    .land,
+    .cats,
+    .cities,
+    .info,
+    .poster {
+        grid-column: span 12;
     }
 
-    .logo {
-        font-size: 25px;
+    .wide, .tall {
+        grid-column: span 6;
+    }
+}
+
+@media (max-width: 600px) {
+
+    .wide, .tall, .half {
+        grid-column: span 12;
     }
 
-    .nav-links {
-        gap: 22px;
+    .cats {
+        grid-template-columns: repeat(2, 1fr);
     }
 
-    .nav-links a {
-        font-size: 14px;
+    .hero-content h1 {
+        font-size: 32px;
     }
 
-
-    .hero {
-        min-height: 600px;
-
-        padding: 80px 30px;
+    .hero-content p {
+        font-size: 15px;
     }
 
-    .hero h1 {
-        font-size: 48px;
-    }
-
-    .description {
-        font-size: 17px;
-    }
-
-
-    .events-section {
-        padding: 60px 25px;
-    }
-
-    .search-form {
-        flex-direction: column;
-
-        margin-bottom: 60px;
-    }
-
-    .search-form input,
-    .search-form select,
-    .search-form button {
+    .tools input,
+    .tools form {
         width: 100%;
     }
+}
 
+@media (prefers-reduced-motion: reduce) {
 
-    .section-title h2 {
-        font-size: 42px;
+    * {
+        animation: none !important;
+        transition: none !important;
     }
 
-
-    .events-container {
-        grid-template-columns: 1fr;
+    html {
+        scroll-behavior: auto;
     }
 
-    .event-card {
-        flex-direction: column;
+    @view-transition {
+        navigation: none;
     }
+}
 
+/* Thmanyah Typography */
 
-    .about {
-        padding: 70px 25px;
-    }
+body, button, input, select, textarea {
+    font-family: 'Thmanyah', serif;
+    font-weight: 400;
+}
 
-    .about h2 {
-        font-size: 38px;
-    }
+h1, h2, h3 {
+    font-family: 'Thmanyah', serif;
+    font-weight: 700;
+}
 
-
-    .event-details-page {
-        padding: 40px 18px;
-    }
-
-    .details-content {
-        padding: 28px 22px;
-    }
-
-    .details-content h1 {
-        font-size: 36px;
-    }
-
-    .details-info {
-        grid-template-columns: 1fr;
-        gap: 20px;
-    }
-
-
-    .details-image img {
-        max-height: 400px;
-    }
-
-
-    .feedback-section h3 {
-        font-size: 25px;
-    }
-
-    .stars label {
-        font-size: 29px;
-    }
-
-
-    footer {
-        padding: 30px 20px;
-
-        font-size: 13px;
-    }
+p, a, small, .btn, .chip {
+    font-weight: 400;
 }

@@ -1,0 +1,8 @@
+{% extends "admin/base.html" %}
+{% block body %}
+<header><h1>{{e.name}}</h1><a class="btn" href="/admin/events/{{e.id}}/edit">تعديل</a></header>
+<section class="pair"><img class="preview" src="{{ image_url(e.image) }}" alt="{{e.name}}">
+<div><small>{{'مؤرشفة' if e.deleted else 'منشورة'}} • {{e.category}}</small>
+<h2>{{cities.get(e.city)}} • {{e.location}}</h2><p>{{e.date}} {{e.start or ''}}</p><p>{{e.description}}</p>
+<p>{{e.map_link}}</p><p>{{e.link}}</p>{% if not e.deleted %}<a href="/event/{{e.id}}">عرض في الموقع ↖</a>{% endif %}</div></section>
+{% endblock %}

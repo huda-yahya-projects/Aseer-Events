@@ -1,0 +1,8 @@
+{% extends "admin/base.html" %}
+{% block body %}
+<section><small>فعاليات عسير • الإدارة</small><h1>تسجيل الدخول</h1>
+<form method="post">{{token()}}
+<label>اسم المستخدم<input required name="username" autocomplete="username"></label>
+<label>كلمة المرور<input required type="password" name="password" autocomplete="current-password"></label>
+<button>دخول</button></form></section>
+{% endblock %}

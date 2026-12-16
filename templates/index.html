@@ -1,308 +1,62 @@
-<!DOCTYPE html>
-<html lang="en">
+{% extends "base.html" %}
 
-<head>
+{% block body %}
 
-    <meta charset="UTF-8">
+<section class="hero">
 
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
+    <video class="bg-video" muted loop playsinline preload="none" aria-hidden="true"
 
-    <title>Aseer Events</title>
+      poster="{{ url_for('static', filename='images/video-poster.jpg') }}"
 
-    <link rel="stylesheet"
-          href="{{ url_for('static', filename='style.css') }}">
+      data-src="{{ url_for('static', filename='videos/aseer.mp4') }}">
 
-</head>
+    </video>
 
+    <div class="hero-overlay"></div>
 
-<body>
+    <button class="video-toggle" type="button">تشغيل الفيديو</button>
 
+    <div class="hero-content">
 
-    <!-- Navigation -->
+        <h1>عسير، حيث تبدأ التجربة</h1>
 
-    <nav class="navbar">
+        <p>اكتشف جمال الطبيعة والثقافة والتجارب السياحية في عسير</p>
 
-        <div class="logo">
-            Aseer Events
-        </div>
+        <a class="btn" href="#events">استكشف عسير</a>
 
-        <div class="nav-links">
+    </div>
 
-            <a href="/">
-                Home
-            </a>
+    <a class="scroll-down" href="#cities">↓</a>
 
-            <a href="#events">
-                Events
-            </a>
+</section>
 
-            <a href="#about">
-                About
-            </a>
+<div class="bento">
 
-        </div>
+<figure class="card land">{% if landscape %}<img src="{{ url_for('static', filename=landscape) }}" alt="جبال عسير">{% else %}
+<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path fill="#2f4a3a" d="M0 190 90 100l70 70 80-110 160 150v90H0z"/><path fill="#1f3528" d="M0 240 120 160l90 60 90-70 100 80v70H0z"/><path fill="#132219" d="M0 270 150 225l110 40 140-35v70H0z"/></svg>{% endif %}
+<b class="fog"></b><b class="fog two"></b><figcaption>جبال عسير وضبابها</figcaption></figure>
 
-    </nav>
+<section class="card cats" aria-label="التصنيفات">{% for name, icon in categories.items() %}
+<a href="{{ url_for('home', category=name) }}#events" class="{{ 'on' if category==name }}"><span>{{ icon }}</span>{{ name }}</a>{% endfor %}</section>
 
+<section class="card cities" id="cities"><h2>استكشف حسب المدينة</h2>
+<button type="button" class="chip on" data-city="">الكل</button>{% for key, label in cities.items() %}<button type="button" class="chip" data-city="{{ key }}">{{ label }}</button>{% endfor %}</section>
 
+<div class="card tools" id="events"><h2>الفعاليات</h2>
+<input id="q" type="search" placeholder="ابحث بالاسم أو المكان" aria-label="بحث">
+<form method="get" action="/#events"><select name="category" aria-label="نوع الفعالية"><option value="">كل الأنواع</option>{% for name in categories %}<option {{ 'selected' if category==name }}>{{ name }}</option>{% endfor %}</select><button class="btn">تصفية</button></form></div>
 
-    <!-- Hero -->
+{% for e in events %}
+<a class="card event {{ loop.cycle('wide','tall','tall','wide') }}" href="{{ url_for('event_details', event_id=e.id) }}" data-city="{{ e.city }}" data-text="{{ e.name }} {{ e.location }} {{ e.category }}">
+<img src="{{ image_url(e.image) }}" alt="{{ e.name }}" loading="lazy">
+<div><small>{{ e.category }}</small><h3>{{ e.name }}</h3><p>{% if e.date %}{{ e.date }}، {% endif %}{{ cities.get(e.city, e.city) }}</p>
+{% if e.start %}<p class="count" data-start="{{ e.start }}"></p>{% endif %}
+{% if e.id in ratings %}<p>★ {{ ratings[e.id][0] }} (عدد التقييمات: {{ ratings[e.id][1] }})</p>{% endif %}</div></a>
+{% endfor %}
+<div class="card empty" id="empty" {{ 'hidden' if events }}><h3>لا توجد فعاليات مطابقة</h3><p>جرّب كلمة أخرى أو اعرض كل الفعاليات.</p><a class="btn" href="/#events">عرض الكل</a></div>
 
-    <section class="hero">
-
-        <div class="hero-content">
-
-            <p class="subtitle">
-                DISCOVER ASEER
-            </p>
-
-
-            <h1>
-
-                Your Guide to
-                <br>
-
-                <span>
-                    Aseer Events
-                </span>
-
-            </h1>
-
-
-            <p class="description">
-
-                Discover the latest events and concerts
-                happening across Aseer and find your
-                next experience.
-
-            </p>
-
-
-            <a
-                href="#events"
-                class="button"
-            >
-                Explore Events →
-            </a>
-
-        </div>
-
-    </section>
-
-
-
-    <!-- Events -->
-
-    <section
-        class="events-section"
-        id="events"
-    >
-
-
-        <!-- Filter -->
-
-        <form
-            class="search-form"
-            method="GET"
-            action="/"
-        >
-
-            <select name="category">
-
-                <option
-                    value=""
-                    {% if not category %}selected{% endif %}
-                >
-                    Event Type
-                </option>
-
-
-                <option
-                    value="فعاليات"
-                    {% if category == "فعاليات" %}selected{% endif %}
-                >
-                    فعاليات
-                </option>
-
-
-                <option
-                    value="حفلات"
-                    {% if category == "حفلات" %}selected{% endif %}
-                >
-                    حفلات
-                </option>
-
-            </select>
-
-
-            <button type="submit">
-                Filter
-            </button>
-
-        </form>
-
-
-
-        <!-- Section Title -->
-
-        <div class="section-title">
-
-            <p class="subtitle">
-                WHAT'S HAPPENING
-            </p>
-
-
-            <h2>
-                Upcoming Events
-            </h2>
-
-
-            <p>
-                Explore the latest events and concerts
-                happening in Aseer.
-            </p>
-
-        </div>
-
-
-
-        <!-- Event Cards -->
-
-        <div class="events-container">
-
-
-            {% for event in events %}
-
-
-            <div class="event-card">
-
-
-                <div class="event-date">
-
-                    {% if ' ' in event.date %}
-
-                        <span>
-                            {{ event.date.split(' ')[0] }}
-                        </span>
-
-                        {{ event.date.split(' ')[1].upper() }}
-
-                    {% else %}
-
-                        <span>
-                            •
-                        </span>
-
-                        {{ event.date }}
-
-                    {% endif %}
-
-                </div>
-
-
-
-                <div class="event-info">
-
-
-                    <span class="event-category">
-                        {{ event.category }}
-                    </span>
-
-
-                    <h3>
-                        {{ event.name }}
-                    </h3>
-
-
-                    <p>
-                        {{ event.description }}
-                    </p>
-
-
-                    <div class="event-location">
-                        📍 {{ event.location }}
-                    </div>
-
-
-                    <a
-                        href="{{ url_for('event_details', event_id=event.id) }}"
-                        class="details-link"
-                    >
-                        View Details →
-                    </a>
-
-
-                </div>
-
-
-            </div>
-
-
-            {% else %}
-
-
-            <div class="no-events">
-
-                <h3>
-                    No events found
-                </h3>
-
-                <p>
-                    Try another event type.
-                </p>
-
-            </div>
-
-
-            {% endfor %}
-
-
-        </div>
-
-
-    </section>
-
-
-
-    <!-- About -->
-
-    <section
-        class="about"
-        id="about"
-    >
-
-        <p class="subtitle">
-            ABOUT THE PLATFORM
-        </p>
-
-
-        <h2>
-            Find Your Next Experience
-        </h2>
-
-
-        <p>
-            Aseer Events is a platform designed to help
-            people discover upcoming events and concerts
-            across the Aseer region.
-        </p>
-
-    </section>
-
-
-
-    <!-- Footer -->
-
-    <footer>
-
-        <p>
-            © 2026 Aseer Events. All rights reserved.
-        </p>
-
-    </footer>
-
-
-</body>
-
-</html>
+<section class="card half" id="about"><h2>عن المنصة</h2><p>منصة تساعدك على اكتشاف الفعاليات والحفلات في منطقة عسير.</p></section>
+<section class="card half"><h2>شاركنا تجربتك</h2><p>اختر فعالية لتقييمها:</p>{% for e in all_events %}<a class="chip" href="{{ url_for('event_details', event_id=e.id) }}#rate">{{ e.name }}</a>{% endfor %}</section>
+{% if social %}<section class="card full">{% for n, u in social.items() %}<a class="chip" href="{{ u }}" target="_blank" rel="noopener">{{ n }}</a>{% endfor %}</section>{% endif %}
+</div>
+{% endblock %}

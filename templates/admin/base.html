@@ -1,0 +1,17 @@
+{% macro token() %}<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">{% endmacro %}
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>إدارة فعاليات عسير</title>
+<link rel="stylesheet" href="/static/style.css"><link rel="stylesheet" href="/static/admin.css">
+<script defer src="/static/js/admin.js"></script></head>
+<body class="{{ 'login' if request.endpoint=='auth.login' else 'panel' }}">
+{% if request.endpoint!='auth.login' %}
+<aside><a href="/admin/" class="brand">فعاليات عسير</a><small>مساحة الإدارة</small>
+<nav>{% for path,label in [('','لوحة التحكم'),('events','الفعاليات'),('cities','المدن'),('categories','التصنيفات'),('feedback','التقييمات والآراء')] %}
+<a href="/admin/{{path}}" class="{{'selected' if request.path.split('/')[2]==path}}">{{ label }}</a>{% endfor %}
+<a href="/">عرض الموقع ↖</a></nav>
+<form method="post" action="/admin/logout">{{token()}}<button>تسجيل الخروج</button></form></aside>
+{% endif %}
+<main>{% for message in get_flashed_messages() %}<p role="status">{{ message }}</p>{% endfor %}
+{% if error %}<p role="alert">{{error}}</p>{% endif %}
+{% block body %}{% endblock %}</main></body></html>

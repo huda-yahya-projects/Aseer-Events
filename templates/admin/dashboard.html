@@ -1,0 +1,10 @@
+{% extends "admin/base.html" %}
+{% block body %}
+<header><h1>لوحة التحكم</h1><a class="btn" href="/admin/events/new">＋ إضافة فعالية</a></header>
+<div class="metrics">{% for k,label in [('events','الفعاليات النشطة'),('cities','المدن'),('ratings','التقييمات المنشورة'),('average','متوسط التقييم من ٥')] %}
+<section><small>{{label}}</small><strong>{{stats[k]}}</strong></section>{% endfor %}</div>
+<div class="pair"><section><h2>أحدث الفعاليات</h2>
+{% for e in events %}<a class="row" href="/admin/events/{{e.id}}"><img src="{{ image_url(e.image) }}" alt="">{{e.name}}</a>{% else %}لا توجد فعاليات{% endfor %}</section>
+<section><h2>أحدث الآراء المنشورة</h2>{% for f in reviews %}<article>{{f.name}} • {{f.rating}} ★<p>{{f.comment or ''}}</p></article>{% else %}لا توجد تقييمات منشورة بعد{% endfor %}
+<p><a href="/admin/feedback">إدارة التقييمات والسجل التاريخي ←</a></p></section></div>
+{% endblock %}

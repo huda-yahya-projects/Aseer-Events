@@ -1,49 +1,74 @@
-# Aseer Events
+﻿# فعاليات عسير
 
-A web application for discovering and exploring events happening across Aseer.
+يعمل تطبيق Flask محليًا على SQLite. في Vercel يستخدم PostgreSQL وCloudinary. لا يبدأ ترحيل البيانات عند تشغيل التطبيق أو بنائه.
 
-## Project Overview
+## التطوير المحلي
 
-Aseer Events provides users with a simple and user-friendly platform to explore upcoming events, view event details, find locations through Google Maps, and share their experiences through ratings and feedback.
+نفّذ الأوامر داخل مجلد المشروع في PowerShell. أنشئ البيئة فقط إذا لم تكن موجودة.
 
-## Features
+    python -m venv venv
+    .\venv\Scripts\python.exe -m pip install -r requirements.txt
+    .\venv\Scripts\python.exe app.py
 
-- Browse upcoming events
-- Filter events by category
-- View detailed event information
-- Google Maps integration for event locations
-- Event rating system
-- User feedback and comments
-- Average rating calculation
-- Previous reviews display
-- SQLite database for storing feedback
-- Responsive and modern interface
-- Deployed online using Render
+- [الموقع المحلي](http://127.0.0.1:5000/)
+- [دخول الإدارة](http://127.0.0.1:5000/admin/login)
 
-## Technologies Used
+الوضع المحلي الافتراضي يستخدم aseer_events.db بجانب app.py وصور static/images/uploads حتى عند وجود جميع متغيرات Neon. أبقِ ASEER_ENV=local ولا تضبط VERCEL محليًا. المفتاح المؤقت المحلي يُنهي الجلسات عند إعادة التشغيل. عند الحاجة لحساب محلي جديد فقط شغّل الأمر التالي واختر كلمة مرور من 12 إلى 256 حرفًا. لن تظهر عند الكتابة.
 
-- Python
-- Flask
-- SQLite
-- HTML5
-- CSS3
-- Git & GitHub
-- Render
-- Google Maps
+    .\venv\Scripts\python.exe -m flask --app app create-admin
 
-## Project Structure
+ينقل الاستيراد حساب المدير الحالي ببصمة كلمة المرور. لا حاجة لإنشاء حساب بديل أو حفظ كلمة المرور في Vercel.
 
-```text
-Aseer-Events/
-│
-├── app.py
-├── aseer_events.db
-├── requirements.txt
-│
-├── static/
-│   ├── style.css
-│   └── images/
-│
-└── templates/
-    ├── index.html
-    └── event.html
+## الإعداد الآمن
+
+من إعدادات مشروع aseer-events في Vercel افتح Environment Variables وحدد Production. لا تشارك القيم في المحادثة أو ملفات المصدر. استخدم متغيرات منفصلة للمعاينة مع فرع Neon مستقل وبيئة صور مستقلة.
+
+| المتغير | الاستخدام |
+|---|---|
+| ASEER_ENV | اضبطه على production في Vercel احتياطًا. يكتشف التطبيق أيضًا VERCEL=1 تلقائيًا |
+| STORAGE_DATABASE_URL | الخيار الأول لتشغيل التطبيق، ويفضّل الاتصال المجمّع من تكامل Neon |
+| DATABASE_URL | الخيار الثاني للتوافق مع الإعداد السابق. لا حاجة لتكرار رابط التكامل بهذا الاسم |
+| STORAGE_DATABASE_URL_UNPOOLED | الرابط المباشر للترحيل، وهو الخيار الأخير لتشغيل التطبيق إذا غاب الرابطان السابقان |
+| SECRET_KEY | مفتاح عشوائي ثابت خاص بالبيئة. يولّد الأمر أدناه قيمة جديدة محليًا |
+| CLOUDINARY_CLOUD_NAME | اسم بيئة الصور من Cloudinary |
+| CLOUDINARY_API_KEY | مفتاح API من Cloudinary |
+| CLOUDINARY_API_SECRET | السر المقابل للمفتاح |
+| VERCEL_SUPPORT_LARGE_REQUEST_BODY | القيمة 1 مع ذاكرة Performance بحجم 4GB لدعم كامل حد الرفع 5 ميغابايت عند توفر الميزة التجريبية |
+
+    .\venv\Scripts\python.exe -c "import secrets; print(secrets.token_urlsafe(48))"
+
+لا تضبط FLASK_DEBUG في الإنتاج. يُلزم التطبيق اتصالًا مشفرًا بقاعدة الإنتاج وجلسات HTTPS ويفعّل حماية CSRF. يحفظ عدّاد محاولات الدخول في PostgreSQL عبر نسخ التطبيق باستخدام بصمة عنوان الزائر. الحد خمس محاولات في الدقيقة. محليًا يعمل الحد في ذاكرة العملية.
+
+## قبل الترحيل
+
+1. تأكد من اختيار مشروع Neon الصحيح والفرع واسم القاعدة الفعلي في نافذة Connect. قد يختلف اسم القاعدة عن اسم مشروع Neon. يجب أن يكون مخطط public في الهدف فارغًا. افحصه دون حذف أي جداول.
+2. أوقف إدخال البيانات مؤقتًا وخذ نسخة حديثة من SQLite ومجلد الصور. يقرأ البرنامج نسخة متسقة من البيانات. التغييرات اللاحقة لن تنتقل تلقائيًا.
+3. نفّذ الفحص المحلي الآتي. لا يحتاج لأي مفاتيح ولا يتصل بالشبكة.
+
+    .\venv\Scripts\python.exe migrate_neon.py
+
+4. بعد الموافقة فقط، ضع STORAGE_DATABASE_URL_UNPOOLED ومتغيرات Cloudinary الثلاثة في بيئة تنفيذ الترحيل المحلية أو في ملف .env خاص مستبعد من Git. إعدادات Vercel لا تنتقل تلقائيًا إلى جهازك. يجب أن يشير الرابط المباشر إلى نفس القاعدة والفرع المستخدمين في التطبيق، مع صلاحية إنشاء الجداول. احتفظ بخيارات الأمان التي يوفرها Neon وبخيار sslmode=require أو أقوى لكل الاتصالات. يمكن استخدام MIGRATION_DATABASE_URL كبديل مباشر عند غياب STORAGE_DATABASE_URL_UNPOOLED. لا تستخدم أداة الترحيل STORAGE_DATABASE_URL أو DATABASE_URL، وتتوقف إذا غاب الرابط المباشر أو كان المضيف يحمل علامة Neon المجمّعة -pooler.
+5. الأمر التالي **يكتب فعليًا** في الخدمات الخارجية. لا تشغّله قبل الموافقة. راجع المضيف والقاعدة المعروضين ثم اكتب IMPORT فقط بعد التحقق.
+
+    .\venv\Scripts\python.exe migrate_neon.py --apply
+
+6. يقارن المستورد كل سجل قبل اعتماد المعاملة ويضبط تسلسلات المعرّفات. يحفظ الأرشيف وإعدادات الإخفاء والحقول والتواريخ والتقييمات التاريخية غير الموثقة. لا تظهر سجلات verified=0 في الإحصاءات. الصور المرفوعة فقط تُنسخ بأسماء مشتقة من محتواها إلى aseer-events/import وتتغير مساراتها في PostgreSQL فقط. الملفات الأصلية لا تُحذف.
+7. عند فشل النقل تتراجع معاملة PostgreSQL. Cloudinary خدمة منفصلة، وقد تبقى صور من محاولة لم تكتمل. تكرار المحاولة يستخدم نفس المعرّفات دون الكتابة فوقها. بعد نجاح النقل تتجاهل الأداة النسخة المطابقة وترفض مصدرًا مختلفًا بدل دمج البيانات أو استبدالها. هذه أداة استيراد أولي وليست مزامنة مستمرة.
+8. أزل متغيرات الترحيل المحلية بعد الانتهاء. احتفظ بالنسخ الخاصة خارج Git. لا ترفع قاعدة البيانات أو النسخ الاحتياطية أو .env أو مفاتيح الخدمات.
+
+## تجهيز Vercel بعد الموافقة على النشر
+
+- اجعل المجلد الذي يحتوي app.py وvercel.json هو Root Directory. اختر Flask واترك إعدادات البناء للملف vercel.json. لا تضف أمر الترحيل إلى البناء ولا تضع أمر تشغيل خادم التطوير هناك.
+- ينفّذ البناء prepare_static.py لنسخ الموارد العامة إلى public/static من دون الصور المرفوعة. تبقى روابط /static كما هي، ويُخدم الفيديو من CDN. راجع [دليل Flask على Vercel](https://vercel.com/docs/frameworks/backend/flask).
+- حد الطلب الافتراضي 4.5 MB وقد يُرفض الملف قبل وصوله إلى Flask. لدعم صور 5 ميغابايت راجع [خيار الطلبات الكبيرة](https://vercel.com/changelog/vercel-functions-now-support-request-bodies-up-to-20mib) وتحقق من التكلفة قبل تفعيله. يبقى حد التطبيق 5 ميغابايت للصورة و6 للطلب.
+- اختبر في بيئة معاينة معزولة قبل الإنتاج. تحقق من الدخول والبحث والتصفية والصور والفيديو والخطوط وعمليات الإدارة والتقييمات، ثم أعد فتح الموقع للتحقق من استمرارية البيانات. لا توجّه المعاينة إلى إنتاج Neon.
+- لا تُعِد توجيه المستخدمين تلقائيًا إلى SQLite عند فشل الاتصال. أوقف الكتابة وراجع نسخة احتياطية حديثة من PostgreSQL قبل أي استعادة حتى لا تضيع بيانات ما بعد النشر.
+
+## الاختبارات
+
+    .\venv\Scripts\python.exe -m unittest discover -s tests -v
+    .\venv\Scripts\python.exe -m pip check
+
+تعمل الاختبارات على مجلدات مؤقتة مع نسخة من قاعدة ما قبل الترحيل المحلي أو بيانات تجريبية عند غياب النسخة. تُحاكي خدمة Cloudinary دون إرسال طلبات خارجية.
+
+اختبار التكامل الاختياري tests/postgres_local.py يحتاج خادم PostgreSQL محليًا على 127.0.0.1:55782 بدور tester قادر على إنشاء قاعدة مؤقتة ومتغير PGPASSWORD محلي. ينشئ قاعدة اختبار عشوائية ويحذفها بعد الانتهاء، ولا يستخدم رابط Neon. يقرأ نسخة بيانات SQLite ويختبر الترحيل والإدارة والصور بمحاكاة التخزين الخارجي.
