@@ -31,3 +31,10 @@ label {display:block;margin-bottom:16px}
 input,select,textarea {display:block;color:var(--fg);background:var(--bg);width:100%;border:1px solid var(--line);border-radius:12px;padding:12px;min-width:0}
 .row input,.row select {flex:1 1 150px;width:auto}
 @media(max-width:950px){.panel,.pair{grid-template-columns:100%}.metrics{grid-template-columns:1fr 1fr;gap:10px}aside{padding:16px}nav{display:flex;flex-wrap:wrap;margin:10px 0}nav a{padding:5px 10px}}
+
+.settings-preview .hero {width:100%;margin:0;border-radius:16px;background:var(--green)}
+.settings-preview .hero-content h1 {font-size:clamp(26px,4vw,54px)}
+.settings-preview .hero-content p {font-size:clamp(15px,1.6vw,20px)}
+#site-settings .pair > section {min-width:0}
+#site-settings input[type=file] {max-width:100%}
+@media(max-width:600px){.settings-preview .hero-content{padding:12px}}

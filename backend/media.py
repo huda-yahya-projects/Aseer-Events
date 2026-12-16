@@ -23,10 +23,10 @@ def image_url(value):
     return url_for("static", filename="images/" + value)
 
 
-def upload(content, public_id):
+def upload(content, public_id, resource_type="image"):
     from cloudinary import uploader
     try:
-        result = uploader.upload(content, public_id=public_id, resource_type="image",
+        result = uploader.upload(content, public_id=public_id, resource_type=resource_type,
                                  overwrite=False, timeout=25, **credentials())
         url = result["secure_url"]
         if not is_cloud(url) or result["public_id"] != public_id:
@@ -36,11 +36,11 @@ def upload(content, public_id):
         raise OSError("Cloudinary upload failed") from None
 
 
-def discard(public_id):
+def discard(public_id, resource_type="image"):
     from cloudinary import uploader
     from flask import current_app
     try:
-        uploader.destroy(public_id, resource_type="image", timeout=10, **credentials())
+        uploader.destroy(public_id, resource_type=resource_type, timeout=10, **credentials())
     except Exception:
         current_app.logger.warning("Check unused Cloudinary asset %s", public_id)
 

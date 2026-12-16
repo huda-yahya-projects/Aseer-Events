@@ -44,7 +44,7 @@ def create_app(settings=None):
         response.headers["X-Content-Type-Options"] = "nosniff"
         response.headers["X-Frame-Options"] = "DENY"
         response.headers["Referrer-Policy"] = "strict-origin-when-cross-origin"
-        if request.path.startswith("/admin"):
+        if request.path.startswith("/admin") or request.path == "/":
             response.headers["Cache-Control"] = "private, no-store"
         return response
 
@@ -58,4 +58,6 @@ def create_app(settings=None):
     if not app.config["DATABASE_URL"]:
         with app.app_context():
             db.init_db()
+            from .site_settings import SCHEMA
+            db.execute(SCHEMA.read_text(encoding="utf-8"))
     return app

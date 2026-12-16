@@ -55,7 +55,7 @@ tick();
 setInterval(tick, 1000);
 
 // Background video: loads only when it will play
-const video = document.querySelector('.bg-video');
+const video = document.querySelector('video.bg-video');
 if (video) {
   const btn = document.querySelector('.video-toggle');
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches || navigator.connection?.saveData;

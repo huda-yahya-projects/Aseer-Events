@@ -4,25 +4,29 @@
 
 <section class="hero">
 
+    {% if hero.kind == 'video' %}
     <video class="bg-video" muted loop playsinline preload="none" aria-hidden="true"
 
-      poster="{{ url_for('static', filename='images/video-poster.jpg') }}"
+      poster="{{ hero.poster_url }}"
 
-      data-src="{{ url_for('static', filename='videos/aseer.mp4') }}">
+      data-src="{{ hero.video_url }}">
 
     </video>
+    {% else %}
+    <img class="bg-video" src="{{ hero.image_url }}" alt="" fetchpriority="high">
+    {% endif %}
 
     <div class="hero-overlay"></div>
 
-    <button class="video-toggle" type="button">تشغيل الفيديو</button>
+    {% if hero.kind == 'video' %}<button class="video-toggle" type="button">تشغيل الفيديو</button>{% endif %}
 
     <div class="hero-content">
 
-        <h1>عسير، حيث تبدأ التجربة</h1>
+        <h1>{{ hero.title }}</h1>
 
-        <p>اكتشف جمال الطبيعة والثقافة والتجارب السياحية في عسير</p>
+        <p>{{ hero.intro }}</p>
 
-        <a class="btn" href="#events">استكشف عسير</a>
+        <a class="btn" href="#events">{{ hero.button }}</a>
 
     </div>
 

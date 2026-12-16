@@ -11,8 +11,10 @@ from PIL import Image, ImageOps
 
 from . import db
 from .auth import protected
+from .site_settings import settings_page
 
 admin = Blueprint("admin", __name__, url_prefix="/admin")
+admin.add_url_rule("/settings", "settings", settings_page, methods=["GET", "POST"])
 
 
 @admin.before_request

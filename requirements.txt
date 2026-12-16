@@ -13,3 +13,4 @@ Pillow==13.0.0
 python-dotenv==1.2.4
 psycopg[binary]==3.3.10
 cloudinary==1.48.0
+av==19.1.0

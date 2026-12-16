@@ -9,6 +9,7 @@
 <aside><a href="/admin/" class="brand">فعاليات عسير</a><small>مساحة الإدارة</small>
 <nav>{% for path,label in [('','لوحة التحكم'),('events','الفعاليات'),('cities','المدن'),('categories','التصنيفات'),('feedback','التقييمات والآراء')] %}
 <a href="/admin/{{path}}" class="{{'selected' if request.path.split('/')[2]==path}}">{{ label }}</a>{% endfor %}
+<a href="/admin/settings" class="{{'selected' if request.endpoint=='admin.settings'}}">إعدادات الموقع</a>
 <a href="/">عرض الموقع ↖</a></nav>
 <form method="post" action="/admin/logout">{{token()}}<button>تسجيل الخروج</button></form></aside>
 {% endif %}

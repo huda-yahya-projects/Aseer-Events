@@ -35,6 +35,9 @@ def check(conn, url):
             raise AssertionError("Expected rollback")
     print(transfer(conn, source, upload))
     assert transfer(conn, source, upload).startswith("Already")
+    settings_sql = (ROOT/"backend/site_settings.sql").read_text(encoding="utf-8")
+    conn.execute(settings_sql)
+    conn.execute(settings_sql)
     assert len(images) == len(source[1])
     assert not conn.execute("SELECT 1 FROM visible_feedback WHERE verified=0").fetchone()
     assert conn.execute("SELECT COUNT(*) FROM admins").fetchone()[0] == len(source[0]["admins"])
@@ -72,6 +75,14 @@ def check(conn, url):
     for path in ("/","/admin/","/admin/events","/admin/events/new","/admin/feedback",
                  "/admin/categories","/admin/cities"):
         get(path)
+    get("/admin/settings")
+    settings = dict(kind="video",title="Local PG test",intro="Intro",button="Explore",revision=0)
+    post("/admin/settings",**settings)
+    assert settings["title"] in get("/")
+    assert conn.execute("SELECT revision FROM site_settings").fetchone()[0]==1
+    post("/admin/settings",status=400,**settings)
+    post("/admin/settings",**dict(settings,revision=1,title="Second save"))
+    assert "Second save" in get("/")
     for table in ("cities","categories"):
         path = "/admin/"+table
         post(path, name="test")

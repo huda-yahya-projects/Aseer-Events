@@ -230,3 +230,98 @@ class AseerTests(unittest.TestCase):
         self.assertEqual(upload().status_code, 400)
         self.assertEqual(len(db.get_events()), 4)
         self.assertEqual(set(folder.glob("*")) - before, {saved})
+
+    settings_path = "/admin/settings"
+
+    def settings_data(self, **changes):
+        return dict(dict(kind="video",title="عنوان جديد",intro="وصف جديد",button="اكتشف",revision=0), **changes)
+
+    def test_settings_default_protection(self):
+        page = self.client.get("/").text
+        for text in ["عسير، حيث تبدأ التجربة","اكتشف جمال الطبيعة والثقافة والتجارب السياحية في عسير",
+                     "استكشف عسير","/static/videos/aseer.mp4","/static/images/video-poster.jpg"]:
+            self.assertIn(text,page)
+        self.assertEqual(self.client.get(self.settings_path).status_code,302)
+        self.assertEqual(self.post(self.settings_path,**self.settings_data()).status_code,302)
+        self.login()
+        self.assertEqual(self.client.post(self.settings_path,data=self.settings_data()).status_code,400)
+        self.assertIn("إعدادات الموقع",self.client.get(self.settings_path).text)
+        self.assertFalse(db.rows("SELECT * FROM site_settings"))
+
+    def test_settings_text_persists_and_old_form_rejected(self):
+        self.login()
+        tables = ["events","feedback","admins","cities","categories"]
+        before = [db.rows("SELECT * FROM "+t) for t in tables]
+        self.assertEqual(self.post(self.settings_path,**self.settings_data(title="<b>Hello</b>")).status_code,302)
+        page = self.app.test_client().get("/")
+        self.assertIn("&lt;b&gt;Hello&lt;/b&gt;",page.text)
+        self.assertIn("وصف جديد",page.text)
+        self.assertIn("اكتشف",page.text)
+        self.assertIn("no-store",page.headers["Cache-Control"])
+        self.assertEqual(self.post(self.settings_path,**self.settings_data()).status_code,400)
+        self.assertEqual(before,[db.rows("SELECT * FROM "+t) for t in tables])
+
+    def test_settings_image_video_switch(self):
+        self.login()
+        def send(kind,revision,filename):
+            path = config.ROOT/"static"/filename
+            with path.open("rb") as f:
+                res = self.post(self.settings_path,**self.settings_data(kind=kind,revision=revision),
+                                background=(f,path.name))
+            self.assertEqual(res.status_code,302)
+        send("image",0,"images/aseer-landscape.jpg")
+        page = self.client.get("/").text
+        self.assertIn('<img class="bg-video"',page)
+        self.assertNotIn("<video",page)
+        send("video",1,"videos/aseer.mp4")
+        row = db.one("SELECT * FROM site_settings")
+        page = self.client.get("/").text
+        for key in ("video_url","poster_url","image_url"):
+            self.assertTrue((self.app.config["UPLOADS"]/"backgrounds"/Path(row[key]).name).is_file())
+        self.assertIn(row["video_url"],page)
+        self.assertIn(row["poster_url"],page)
+        self.assertEqual(self.post(self.settings_path,**self.settings_data(kind="image",revision=2)).status_code,302)
+        self.assertIn(row["image_url"],self.client.get("/").text)
+
+    def test_settings_validation(self):
+        self.login()
+        for changes in [dict(kind="image"),dict(kind="invalid"),dict(title="  "),dict(intro="x"*121),
+                        dict(button="a"*27),dict(background=(io.BytesIO(b"fake"),"file.mp4")),
+                        dict(kind="image",background=(io.BytesIO(b"fake"),"a.jpg")),
+                        dict(background=(io.BytesIO(b"0"*4000001),"video.mp4"))]:
+            self.assertEqual(self.post(self.settings_path,**self.settings_data(**changes)).status_code,400)
+        self.assertFalse(db.rows("SELECT * FROM site_settings"))
+
+    def test_settings_failures_keep_previous(self):
+        self.login()
+        self.post(self.settings_path,**self.settings_data())
+        saved=db.one("SELECT * FROM site_settings")
+        def attempt():
+            with (config.ROOT/"static/images/video-poster.jpg").open("rb") as f:
+                return self.post(self.settings_path,**self.settings_data(revision=1,kind="image",
+                                 background=(f,"test.jpg")))
+        with patch.dict(self.app.config,USE_CLOUDINARY=True), patch("backend.media.upload") as upload, patch(
+                "backend.media.discard") as discard:
+            upload.side_effect=OSError()
+            self.assertEqual(attempt().status_code,400)
+            upload.side_effect=None
+            upload.return_value="https://res.cloudinary.com/test/image/upload/example.jpg"
+            with patch("backend.site_settings.store",side_effect=sqlite3.OperationalError()):
+                self.assertEqual(attempt().status_code,400)
+                discard.assert_called_once()
+            self.assertEqual(saved,db.one("SELECT * FROM site_settings"))
+            self.assertEqual(attempt().status_code,302)
+            self.assertIn(upload.return_value,self.client.get("/").text)
+
+    def test_settings_cloud_video(self):
+        self.login()
+        urls=["https://res.cloudinary.com/mock/video/upload/file.mp4",
+              "https://res.cloudinary.com/mock/image/upload/poster.jpg"]
+        with patch.dict(self.app.config,USE_CLOUDINARY=True), patch("backend.media.upload",side_effect=urls) as upload:
+            with (config.ROOT/"static/videos/aseer.mp4").open("rb") as file:
+                self.assertEqual(self.post(self.settings_path,**self.settings_data(
+                    background=(file,"new.mp4"))).status_code,302)
+            self.assertEqual([call.kwargs["resource_type"] for call in upload.call_args_list],["video","image"])
+        for url in urls:
+            self.assertIn(url,self.client.get("/").text)
+

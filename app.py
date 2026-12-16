@@ -3,6 +3,7 @@ from flask import abort, redirect, render_template, request
 from backend import db
 from backend.config import SOCIAL_LINKS
 from backend.init import create_app
+from backend.site_settings import read_settings
 
 app = create_app()
 
@@ -25,6 +26,7 @@ def home():
 
     return render_template(
         "index.html",
+        hero=read_settings(),
         events=filtered_events,
         all_events=all_events,
         category=category,

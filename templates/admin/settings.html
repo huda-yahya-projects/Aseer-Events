@@ -1,0 +1,46 @@
+{% extends "admin/base.html" %}
+{% block body %}
+<header><h1>إعدادات الموقع</h1><a href="/" target="_blank" rel="noopener">عرض الموقع ↖</a></header>
+<form id="site-settings" method="post" enctype="multipart/form-data">
+  {{ token() }}
+  <input type="hidden" name="revision" value="{{ hero.revision }}">
+  <div class="pair">
+    <section>
+      <h2>محتوى الصفحة الرئيسية</h2>
+      {% for key, label in [('title','العنوان الرئيسي'),('intro','النص التعريفي'),('button','نص زر الاستكشاف')] %}
+      <label>{{ label }}<input required name="{{ key }}" value="{{ hero[key] }}" maxlength="{{ limits[key] }}"></label>
+      {% endfor %}
+    </section>
+    <section>
+      <h2>خلفية الصفحة</h2>
+      <label>نوع الخلفية
+        <select name="kind">
+          <option value="video" {{ 'selected' if hero.kind=='video' }}>فيديو</option>
+          <option value="image" {{ 'selected' if hero.kind=='image' }}>صورة</option>
+        </select>
+      </label>
+      <label>استبدال الخلفية
+        <input type="file" name="background" accept=".mp4,.jpg,.jpeg,.webp,.png" aria-describedby="file-help">
+      </label>
+      <small id="file-help">حتى ٤ ميغابايت. صورة ثابتة JPG أو PNG أو WebP، أو فيديو MP4 بترميز H.264 حتى ٣٠ ثانية وبدقة 1080p.</small>
+      <p>اترك الملف فارغًا لاستخدام آخر خلفية محفوظة من النوع المحدد.</p>
+      <p id="file-note" aria-live="polite"></p>
+    </section>
+  </div>
+  <section class="settings-preview">
+    <header><h2>معاينة الخلفية</h2><button type="button" class="soft" id="preview-play">تشغيل الفيديو</button></header>
+    <div class="hero" id="hero-preview">
+      <img class="bg-video" alt="" data-saved="{{ hero.image_url or '' }}" {% if hero.image_url %}src="{{ hero.image_url }}"{% endif %} {{ 'hidden' if hero.kind!='image' or not hero.image_url }}>
+      <video class="bg-video" muted loop playsinline preload="none" data-saved="{{ hero.video_url }}" src="{{ hero.video_url }}" data-cover="{{ hero.poster_url }}" poster="{{ hero.poster_url }}" {{ 'hidden' if hero.kind!='video' }}></video>
+      <div class="hero-overlay"></div>
+      <div class="hero-content">
+        <h1 data-field="title">{{ hero.title }}</h1>
+        <p data-field="intro">{{ hero.intro }}</p>
+        <span class="btn" data-field="button">{{ hero.button }}</span>
+      </div>
+    </div>
+  </section>
+  <div class="row"><button type="submit">حفظ الإعدادات</button><a href="/admin/settings">إلغاء التغييرات</a></div>
+</form>
+<script defer src="{{ url_for('static',filename='js/settings.js') }}"></script>
+{% endblock %}
